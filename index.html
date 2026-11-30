@@ -1748,9 +1748,10 @@ const BOSS_FAIL_WEAK = .9;   // 보스에게 질 때마다 그 보스 체력 ×0
 const BOSS_REWARD = 5;     // 보스 보상 배율 (보스는 10층마다 처음 한 번만)
 const ENH_GROW = 1.17;     // 강화 1단계마다 비용 증가율
 const GRADE_COST = 1.3;      // 등급이 오를 때마다 강화 비용 추가 배율
-const SSS_COST = 9;        // SSS급 강화 비용 배율
+const SSS_COST = 5.8;        // SSS급 강화 비용 배율
 const PROMO_MANA = 1.5;      // 승급 마석 배율
-const SSS_ENH = 1.175;     // SSS급 강화 비용 증가율 (골드 증가율과 같게)
+const SSS_ENH = 1.175;
+const COST_MUL = 0.5;      // 전체 강화·승급 골드 비용 배율 (절반)     // SSS급 강화 비용 증가율 (골드 증가율과 같게)
 
 const GRADES = ["F", "E", "D", "C", "B", "A", "S", "SS", "SSS"];
 const GCOLOR = ["#9aa0a6", "#e8e8e8", "#3ddc97", "#4ea8ff", "#b36bff", "#ff9f43", "#ff5d73", "#ffd166", "#ff6ad5"];
@@ -1954,7 +1955,7 @@ function update(dt) {
 
 function hitEnemy(st) {
   const crit = Math.random() < st.cr;
-  const dmg = st.atk * (crit ? st.cd : 1) * (.9 + Math.random() * .2) * (B.e.boss ? 1 + trait("bossDmg") : 1);
+  const dmg = st.atk * (crit ? st.cd : 1) * (.9 + Math.random() * .2) * (B.e.boss ? 1 + trait("bossDmg") + petBonus().boss : 1);
   return damageEnemy(dmg, crit, st);
 }
 // 황금 몬스터 연타
@@ -2011,7 +2012,7 @@ function hitPlayer() {
   if (B.php > 0) return false;
   // 불사조: 층마다 한 번 부활
   const rv = petBonus().revive;
-  if (rv && !B.revived) { B.revived = true; B.php = st.hp * rv; fx("revive"); return false; }
+  if (rv && !B.revived) { B.revived = true; B.php = st.hp * rv; S.buff.rage = Math.max(S.buff.rage, 10); fx("revive"); return false; }
   lose("쓰러졌다…");
   return true;
 }
@@ -2043,8 +2044,9 @@ function lose(reason) {
 const enhCost = slot => {
   const e = S.eq[slot];
   if (e.g === LAST_G)   // SSS: 골드 수입과 같은 속도로 비용이 올라 1000층까지 꾸준한 속도로 성장
-    return Math.ceil(EQ[slot].base * Math.pow(ENH_GROW, e.g * 10) * Math.pow(GRADE_COST, e.g) * SSS_COST * Math.pow(SSS_ENH, e.lv));
-  return Math.ceil(EQ[slot].base * Math.pow(ENH_GROW, e.g * 10 + e.lv) * Math.pow(GRADE_COST, e.g));
+    return Math.ceil(COST_MUL * EQ[slot].base * Math.pow(ENH_GROW, e.g * 10) * Math.pow(GRADE_COST, e.g) * SSS_COST * Math.pow(SSS_ENH, e.lv));
+  // SS급 이하는 +10까지만 계산 (예전 SS+40 같은 기록 때문에 비용이 터무니없이 커지지 않도록)
+  return Math.ceil(COST_MUL * EQ[slot].base * Math.pow(ENH_GROW, e.g * 10 + Math.min(e.lv, MAX_LV)) * Math.pow(GRADE_COST, e.g));
 };
 const pityBonus = slot => Math.min(PITY_MAX, (S.pity[slot] || 0) * PITY_STEP);
 const enhRate = (e, slot) => Math.min(1, rateOf(e.lv) + (S.luck ? .2 : 0) + pityBonus(slot) + petBonus().enh);
@@ -2086,6 +2088,27 @@ function promote(slot) {
   e.g++; e.lv = 0;
   B.php += stats().hp - hp0;
   fx("promo", { slot });
+}
+
+// ===== 예전 기록 전환: SS급 +11 이상 → 같은 힘 이상의 SSS급 =====
+//  (예전에는 SS급이 끝없이 강화됐음. 예전 공식: 기본값 × 5^등급 × (1 + 0.3 × 강화))
+function migrateOldGear() {
+  const msg = [];
+  for (const slot of Object.keys(EQ)) {
+    const e = S.eq[slot];
+    if (e.g >= LAST_G || e.lv <= MAX_LV) continue;
+    const before = `${GRADES[e.g]}+${e.lv}`;
+    let L = MAX_LV;
+    if (slot === "acc") L = Math.min(MAX_LV, e.lv - MAX_LV);
+    else {
+      const old = Math.pow(5, e.g) * (1 + .3 * e.lv);
+      L = 0;
+      while (Math.pow(5, LAST_G) * (1 + .3 * Math.min(L, 10)) * sssMul(LAST_G, L) < old && L < 5000) L++;
+    }
+    e.g = LAST_G; e.lv = L;
+    msg.push(`${EQ[slot].label} ${before} → SSS+${L}`);
+  }
+  if (msg.length) setTimeout(() => toast(`업데이트로 예전 장비를 바꿔 드렸어요: ${msg.join(", ")}`), 1500);
 }
 
 // ===== 보석 광산 =====
@@ -2215,7 +2238,7 @@ const RARITY = [
   { name: "전설", color: "#ffd166", w: 3 },
 ];
 const STAT_NAME = { atk: "공격력", hp: "체력", gold: "골드 획득", spd: "공격 속도", cr: "치명타 확률", potion: "물약 회복량", mine: "광산 생산",
-  enh: "강화 성공률", golden: "황금 슬라임 출현", revive: "부활 체력" };
+  enh: "강화 성공률", golden: "황금 슬라임 출현", revive: "부활 체력", boss: "보스 피해" };
 const PETS = [
   { id: "slime",   name: "꼬마 슬라임",   rar: 0, fx: { gold: .10 } },
   { id: "fox",     name: "불꽃 여우",     rar: 0, fx: { atk: .08 } },
@@ -2225,21 +2248,21 @@ const PETS = [
   { id: "mole",    name: "보석 두더지",   rar: 1, fx: { mine: .20 } },
   { id: "cat",     name: "그림자 고양이", rar: 2, fx: { cr: .05, atk: .08 } },
   { id: "rabbit",  name: "행운의 토끼",   rar: 2, fx: { enh: .02, golden: .20 } },
-  { id: "dragon",  name: "아기 드래곤",   rar: 3, fx: { atk: .20, gold: .20 } },
-  { id: "phoenix", name: "불사조",        rar: 3, fx: { hp: .15, revive: .30 } },
+  { id: "dragon",  name: "아기 드래곤",   rar: 3, fx: { atk: .30, boss: .20 } },
+  { id: "phoenix", name: "불사조",        rar: 3, fx: { hp: .25, revive: .40 } },
 ];
 const PET_MAX = 10;
 const LEGEND_PITY = 30;
 const petById = id => PETS.find(p => p.id === id);
 const petMul = lv => 1 + .25 * (lv - 1);   // 레벨 1: 100%, 레벨 10: 325%
-const petVal = (k, v, lv) => k === "revive" ? Math.min(.75, v + .05 * (lv - 1)) : v * petMul(lv);   // 부활은 30% → 75%
+const petVal = (k, v, lv) => k === "revive" ? Math.min(1, v + (1 - v) * (lv - 1) / 9) : v * petMul(lv);   // 부활 체력은 Lv.10에 100%
 function petBonus() {
-  const b = { atk: 0, hp: 0, cr: 0, spd: 0, gold: 0, potion: 0, mine: 0, enh: 0, golden: 0, revive: 0 };
+  const b = { atk: 0, hp: 0, cr: 0, spd: 0, gold: 0, potion: 0, mine: 0, enh: 0, golden: 0, revive: 0, boss: 0 };
   const p = S.pet && petById(S.pet), lv = S.pets[S.pet];
   if (p && lv) for (const k in p.fx) b[k] += petVal(k, p.fx[k], lv);
   return b;
 }
-const petFxText = (p, lv) => Object.entries(p.fx).map(([k, v]) => k === "revive" ? `쓰러지면 부활 (체력 ${Math.round(petVal(k, v, lv) * 100)}%)` : `${STAT_NAME[k]} +${(petVal(k, v, lv) * 100).toFixed(k === "enh" ? 1 : 0).replace(/\.0$/, "")}%`).join(", ");
+const petFxText = (p, lv) => Object.entries(p.fx).map(([k, v]) => k === "revive" ? `쓰러지면 부활 (체력 ${Math.round(petVal(k, v, lv) * 100)}%, 10초 분노)` : `${STAT_NAME[k]} +${(petVal(k, v, lv) * 100).toFixed(k === "enh" ? 1 : 0).replace(/\.0$/, "")}%`).join(", ");
 let hatched = null, hatching = null;
 // 알 1개 굴리기 (결과를 바로 저장)
 function rollPet() {
@@ -2501,7 +2524,7 @@ function fx(type, d = {}) {
       SFX.play("hurt");
       break;
     case "revive":
-      banner("불사조의 가호! 부활!", "#ff9f43");
+      banner("불사조의 가호! 부활 + 10초 분노!", "#ff9f43");
       floatText(pUnit, "부활!", "heal");
       SFX.play("hatch");
       break;
@@ -3273,6 +3296,7 @@ function applyState(d) {
   const f = fresh();
   S = { ...f, ...d, eq: { ...f.eq, ...d.eq }, bag: { ...f.bag, ...(d.bag || {}) }, buff: { ...f.buff, ...(d.buff || {}) }, pets: { ...(d.pets || {}) }, pity: { ...f.pity, ...(d.pity || {}) }, mine: { ...f.mine, ...(d.mine || {}) }, autoUse: { ...f.autoUse, ...(d.autoUse || {}) } };
   S.pid = AUTH.uid;
+  migrateOldGear();
   heroKey = ""; petKey = ""; lastZone = "";
   resetBattle();
   const away = Math.max(0, (Date.now() - (S.last || Date.now())) / 1000);
@@ -3406,6 +3430,7 @@ function load() {
     const f = fresh();
     S = { ...f, ...d, eq: { ...f.eq, ...d.eq }, bag: { ...f.bag, ...(d.bag || {}) }, buff: { ...f.buff, ...(d.buff || {}) }, pets: { ...(d.pets || {}) }, pity: { ...f.pity, ...(d.pity || {}) }, mine: { ...f.mine, ...(d.mine || {}) }, autoUse: { ...f.autoUse, ...(d.autoUse || {}) } };
     if (S.best >= MINE_UNLOCK && !S.mine.lv) S.mine.lv = 1;
+    migrateOldGear();
     return Math.max(0, (Date.now() - S.last) / 1000);
   } catch (e) { return null; }
 }
