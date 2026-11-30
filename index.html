@@ -36,8 +36,16 @@
     background: linear-gradient(180deg, #1f3b2c, #0f1f17); transition: background 1s;
     box-shadow: inset 0 -40px 60px #0006;
   }
-  #scene { position: absolute; inset: 0; z-index: 0; }
-  #scene svg { width: 100%; height: 100%; display: block; }
+  #scene { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+  #sceneTrack { position: absolute; top: 0; bottom: 0; left: 0; width: 200%; display: flex; animation: scroll 2.6s linear infinite; animation-play-state: paused; }
+  #sceneTrack > div { width: 50%; height: 100%; }
+  #sceneTrack svg { width: 100%; height: 100%; display: block; }
+  #sceneTrack > div:last-child svg { transform: scaleX(-1); }   /* 좌우 반전 복사본으로 이음매 없이 반복 */
+  .walking #sceneTrack { animation-play-state: running; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+  .walking #pSprite > * { animation: walk .34s ease-in-out infinite; }
+  .walking #petSprite > svg { animation: walk .3s ease-in-out infinite; }
+  @keyframes walk { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-7px) rotate(4deg); } }
   .stageTop { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between; font-size: .9rem; z-index: 2; text-shadow: 0 1px 3px #000a; }
   .stageTop > div { background: #0006; padding: 2px 10px; border-radius: 10px; }
   #floorTxt { font-size: 1.1rem; }
@@ -83,6 +91,7 @@
   .quick svg { width: 100%; height: 100%; display: block; }
   .quick b { position: absolute; right: -4px; bottom: -4px; min-width: 20px; height: 20px; border-radius: 10px; background: #000; border: 1px solid #ffffff44; font-size: .7rem; line-height: 18px; color: #fff; padding: 0 4px; }
   .quick:disabled { opacity: .4; }
+  .quick .cd { position: absolute; inset: 0; border-radius: 14px; background: conic-gradient(#000c var(--p, 0%), #0000 0); display: grid; place-items: center; font-weight: 900; font-size: .9rem; text-shadow: 0 1px 2px #000; }
   #statusTxt { flex: 1; min-width: 0; font-size: .78rem; opacity: .85; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   #autoBtn { border: none; border-radius: 12px; padding: 11px 12px; font-weight: 800; font-size: .86rem; color: #fff; background: #ffffff1f; white-space: nowrap; }
   #autoBtn.go { background: linear-gradient(90deg, #ff5d73, #ff9f43); animation: pulse 1.2s infinite; }
@@ -229,12 +238,15 @@
   .modalBox p { font-size: .85rem; opacity: .75; margin-bottom: 14px; line-height: 1.5; }
   .modalBox .row { display: flex; gap: 8px; }
   #nickErr { color: var(--red); font-size: .8rem; min-height: 1.2em; margin-top: 6px; }
-  #hatchArt { width: 150px; height: 150px; margin: 0 auto; position: relative; }
-  #hatchArt svg { width: 100%; height: 100%; position: relative; }
-  #hatchArt::before { content: ""; position: absolute; inset: -20px; border-radius: 50%; background: radial-gradient(circle, var(--rc, #fff) 0%, #0000 65%); opacity: .45; animation: spinGlow 3s linear infinite; }
+  #hatchArt { width: 160px; height: 160px; margin: 0 auto; position: relative; cursor: pointer; }
+  #hatchArt svg { width: 100%; height: 100%; position: relative; display: block; }
+  #hatchArt::before { content: ""; position: absolute; inset: -24px; border-radius: 50%; background: radial-gradient(circle, var(--rc, #fff) 0%, #0000 65%); opacity: var(--ro, .15); transition: opacity .4s; animation: spinGlow 3s linear infinite; }
   @keyframes spinGlow { to { transform: rotate(360deg); } }
-  .shake { animation: eggShake .5s ease-in-out 3; }
-  @keyframes eggShake { 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+  .wobble { animation: eggWobble 1.6s ease-in-out infinite; transform-origin: 50% 90%; }
+  @keyframes eggWobble { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-6deg); } 80% { transform: rotate(6deg); } 90% { transform: rotate(-3deg); } }
+  .tapHint { font-size: .8rem; opacity: .7; margin-top: 2px; animation: blink 1s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .3; } }
+  #flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 70; }
 
   /* 알림 */
   #toast {
@@ -269,7 +281,7 @@
   </header>
 
   <section id="stage">
-    <div id="scene"></div>
+    <div id="scene"><div id="sceneTrack"><div></div><div></div></div></div>
     <div class="stageTop">
       <div><b id="floorTxt">1층</b><span id="zoneTxt"></span></div>
       <div id="waveTxt">1 / 3</div>
@@ -393,7 +405,7 @@
       <p>⚔️ 캐릭터는 <b>자동으로 싸우며</b> 탑을 올라갑니다. 3마리를 쓰러뜨리면 다음 층!</p><br>
       <p>💰 모은 골드로 <b>강화</b> 메뉴에서 무기·방어구·장신구를 강화하세요. +10이 되면 보스의 <b>마석</b>으로 다음 등급으로 승급할 수 있어요.</p><br>
       <p>👑 10층마다 <b>보스</b>가 나와요. 30초 안에 쓰러뜨려야 해요. 막히면 한 층 아래에서 사냥하며 강화한 뒤 다시 도전하세요.</p><br>
-      <p>🧪 보스전에서 체력이 부족하면 화면 아래 <b>물약</b> 버튼을, 시간이 부족하면 <b>분노의 물약</b>을 쓰세요.</p><br>
+      <p>🧪 보스전에서 체력이 부족하면 화면 아래 <b>물약</b> 버튼을 누르세요. 체력 30%를 회복하고, 10초 뒤에 다시 쓸 수 있어요. 시간이 부족하면 <b>분노의 물약</b>을 쓰세요.</p><br>
       <p>🐾 <b>펫 알</b>을 부화시켜 펫을 모으고 장착하면 능력치가 올라가요.</p><br>
       <p>🏆 최고 층 기록으로 다른 참가자와 <b>랭킹</b>을 겨뤄요. 앱을 꺼도 최대 8시간 동안 자동 전투가 이어져요.</p>
     </div>
@@ -429,12 +441,14 @@
   <div class="modalBox">
     <div id="hatchArt"></div>
     <h2 id="hatchTitle"></h2>
+    <div class="tapHint" id="hatchHint"></div>
     <p id="hatchDesc"></p>
     <div class="row"><button class="btn" id="hatchEquip" style="flex:1">장착하기</button><button class="btn" id="hatchClose" style="flex:1;background:#ffffff1f">닫기</button></div>
   </div>
 </div>
 
 <div id="toast"></div>
+<div id="flash"></div>
 
 <script>
 // ===== 그림 (코드로 그린 SVG 일러스트) =====
@@ -932,6 +946,10 @@ const FIREBASE_DB_URL = "https://tower-775e4-default-rtdb.asia-southeast1.fireba
 
 // ===== 게임 밸런스 (숫자만 바꿔서 난이도 조절) =====
 const P_INT = 0.6;        // 내 공격 간격(초)
+const POTION_HEAL = 0.3;  // 물약 회복량 (최대 체력의 30%)
+const POTION_CD = 10;     // 물약 재사용 대기시간(초)
+const WALK_NEXT = 0.7;    // 다음 몬스터까지 걸어가는 시간(초)
+const WALK_FLOOR = 1.2;   // 다음 층으로 이동하는 시간(초)
 const E_INT = 1.0;        // 적 공격 간격(초)
 const WAVES = 3;          // 일반 층의 적 수
 const BOSS_TIME = 30;     // 보스 제한 시간(초)
@@ -939,7 +957,7 @@ const MAX_AWAY = 8 * 3600;// 오프라인 보상 최대 시간(초)
 
 const enemyHp   = f => 15 * Math.pow(1.18, f - 1);
 const enemyAtk  = f => 4 * Math.pow(1.17, f - 1);
-const goldDrop  = f => Math.ceil(6 * Math.pow(1.175, f - 1));
+const goldDrop  = f => Math.ceil(7.5 * Math.pow(1.175, f - 1));
 const BOSS_HP = 7, BOSS_ATK = 1.8, BOSS_GOLD = 8;
 
 const GRADES = ["F", "E", "D", "C", "B", "A", "S", "SS"];
@@ -1024,11 +1042,11 @@ function stats() {
 
 // ===== 전투 (화면과 분리된 순수 로직) =====
 // B는 저장하지 않는 전투 진행 상태
-let B = { php: 0, e: null, wave: 0, pT: 0, eT: 0, wait: .5, bossT: 0 };
+let B = { php: 0, e: null, wave: 0, pT: 0, eT: 0, wait: .5, bossT: 0, potCd: 0, walk: true };
 let quiet = false;   // 오프라인 정산 중에는 연출 생략
 
-function resetBattle(wait = .6) {
-  B.php = stats().hp; B.e = null; B.wave = 0; B.wait = wait; B.pT = 0; B.eT = 0;
+function resetBattle(wait = WALK_NEXT, walk = true) {
+  B.php = stats().hp; B.e = null; B.wave = 0; B.wait = wait; B.pT = 0; B.eT = 0; B.walk = walk;
 }
 function spawnEnemy() {
   const f = S.floor, boss = f % 10 === 0, z = zoneOf(f);
@@ -1041,6 +1059,7 @@ function spawnEnemy() {
 
 function update(dt) {
   if (S.buff.rage > 0) S.buff.rage = Math.max(0, S.buff.rage - dt);
+  if (B.potCd > 0) B.potCd = Math.max(0, B.potCd - dt);
   if (B.wait > 0) { B.wait -= dt; if (B.wait <= 0) spawnEnemy(); return; }
   const st = stats();
   if (B.e.boss && (B.bossT -= dt) <= 0) return lose("시간 초과!");
@@ -1071,7 +1090,7 @@ function hitEnemy(st) {
   fx("kill");
   B.wave++;
   if (B.e.boss || B.wave >= WAVES) clearFloor();
-  else B.wait = .35;
+  else { B.wait = WALK_NEXT; B.walk = true; }
   return true;
 }
 
@@ -1089,14 +1108,14 @@ function clearFloor() {
   if (f > S.best) { S.best = f; S.bestT = Date.now(); scheduleSubmit(); }
   fx("clear", { f });
   if (S.auto) S.floor++;
-  resetBattle(.7);
+  resetBattle(WALK_FLOOR);
 }
 
 function lose(reason) {
   const f = S.floor;
   S.floor = Math.max(1, f - 1);
   S.auto = false;   // 패배하면 아래층에서 사냥하며 강화 → 직접 재도전
-  resetBattle(1.2);
+  resetBattle(1.4, false);
   fx("lose", { reason, f });
   return true;
 }
@@ -1132,7 +1151,7 @@ function promote(slot) {
 
 // ===== 아이템 / 상점 =====
 const ITEMS = {
-  potion: { name: "체력 물약",   desc: "체력을 모두 회복해요. 보스전의 필수품!" },
+  potion: { name: "체력 물약",   desc: "체력을 30% 회복해요. (재사용 대기 10초)" },
   rage:   { name: "분노의 물약", desc: "60초 동안 공격력이 2배가 돼요." },
   luck:   { name: "행운의 부적", desc: "다음 강화 1회의 성공률이 +20% 올라가요." },
   egg:    { name: "펫 알",       desc: "부화하면 랜덤으로 펫을 얻어요." },
@@ -1140,7 +1159,7 @@ const ITEMS = {
 const ITEM_IDS = Object.keys(ITEMS);
 function shopPrice(id) {
   const g = goldDrop(Math.max(1, S.best));
-  return { potion: { gold: g * 5 }, rage: { gold: g * 20 }, luck: { gold: g * 12 }, egg: { mana: 5 } }[id];
+  return { potion: { gold: g * 3 }, rage: { gold: g * 20 }, luck: { gold: g * 12 }, egg: { mana: 5 } }[id];
 }
 function addItem(id, n = 1, announce = false) {
   S.bag[id] = Math.min(999, (S.bag[id] || 0) + n);
@@ -1158,8 +1177,11 @@ function useItem(id) {
   if (!(S.bag[id] > 0)) return;
   const st = stats();
   if (id === "potion") {
+    if (B.potCd > 0) return toast(`${Math.ceil(B.potCd)}초 뒤에 다시 쓸 수 있어요`);
     if (B.php >= st.hp) return toast("이미 체력이 가득해요");
-    B.php = st.hp; floatText(pUnit, "회복!", "heal");
+    const heal = Math.min(st.hp - B.php, st.hp * POTION_HEAL);
+    B.php += heal; B.potCd = POTION_CD;
+    floatText(pUnit, "+" + fmt(heal), "heal");
   } else if (id === "rage") {
     S.buff.rage = Math.min(600, S.buff.rage + 60);
     banner("분노 폭발! 공격력 2배", "#ffb020");
@@ -1199,9 +1221,9 @@ function petBonus() {
   return b;
 }
 const petFxText = (p, lv) => Object.entries(p.fx).map(([k, v]) => `${STAT_NAME[k]} +${Math.round(v * petMul(lv) * 100)}%`).join(", ");
-let hatched = null;
+let hatched = null, hatching = null;
 function hatch() {
-  if (!(S.bag.egg > 0)) return;
+  if (!(S.bag.egg > 0) || hatching) return;
   S.bag.egg--;
   let r = Math.random() * 100, rar = 0;
   for (; rar < RARITY.length - 1; rar++) { if (r < RARITY[rar].w) break; r -= RARITY[rar].w; }
@@ -1212,10 +1234,9 @@ function hatch() {
   else if (before < PET_MAX) { S.pets[p.id] = before + 1; result = "up"; }
   else { S.mana += 3; result = "max"; }
   if (!S.pet) S.pet = p.id;
-  drawPet();
   hatched = p;
-  showHatch(p, result);
-  save(); refreshPanel(true);
+  save();   // 결과는 바로 저장하되, 화면에는 부화 연출이 끝난 뒤에 보여줌
+  startHatch(p, result);
 }
 function equipPet(id) {
   if (!S.pets[id]) return;
@@ -1282,7 +1303,7 @@ function fx(type, d = {}) {
     case "spawn":
       showEnemy();
       $("eSprite").getAnimations().forEach(a => a.cancel());   // 처치 연출(fill: forwards) 해제
-      $("eSprite").animate([{ transform: "scale(.3)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: 250, easing: "ease-out" });
+      eUnit.animate([{ transform: "translateX(170px)", opacity: 0 }, { transform: "translateX(0)", opacity: 1 }], { duration: 380, easing: "ease-out" });
       if (B.e.boss) banner("BOSS 등장!", "#ff8fa0");
       break;
     case "hit":
@@ -1358,7 +1379,8 @@ function renderHUD() {
   if (z.name !== lastZone) {
     lastZone = z.name;
     $("stage").style.background = `linear-gradient(180deg, ${z.bg[0]}, ${z.bg[1]})`;
-    $("scene").innerHTML = ART.scene(z.idx);
+    const sv = ART.scene(z.idx);
+    $("sceneTrack").children[0].innerHTML = sv; $("sceneTrack").children[1].innerHTML = sv;
   }
   const boss = S.floor % 10 === 0;
   setText($("waveTxt"), boss ? "보스전" : `${Math.min(B.wave + 1, WAVES)} / ${WAVES}`);
@@ -1367,8 +1389,12 @@ function renderHUD() {
   $("pHp").style.width = Math.max(0, B.php / st.hp * 100) + "%";
   $("eHp").style.width = B.e ? Math.max(0, B.e.hp / B.e.max * 100) + "%" : "0%";
 
+  $("stage").classList.toggle("walking", B.wait > 0 && B.walk && !quiet);
   const np = S.bag.potion || 0, nr = S.bag.rage || 0;
   setText($("qPotion").querySelector("b"), np); $("qPotion").disabled = !np;
+  const cd = $("qPotion").querySelector(".cd");
+  cd.classList.toggle("hidden", !(B.potCd > 0));
+  if (B.potCd > 0) { cd.style.setProperty("--p", (B.potCd / POTION_CD * 100) + "%"); setText(cd, Math.ceil(B.potCd)); }
   setText($("qRage").querySelector("b"), nr); $("qRage").disabled = !nr;
   const bb = S.buff.rage > 0 ? `<div class="buffChip">${iconHTML("rage")}${Math.ceil(S.buff.rage)}초</div>` : "";
   if ($("buffBar").innerHTML !== bb) $("buffBar").innerHTML = bb;
@@ -1633,32 +1659,84 @@ function renderPet() {
   }
 }
 
-function showHatch(p, result) {
-  const art = $("hatchArt"), rc = RARITY[p.rar].color;
-  art.style.setProperty("--rc", rc);
-  art.innerHTML = ART.icon.egg();
-  art.firstElementChild.classList.add("shake");
-  $("hatchTitle").textContent = "두근두근…";
-  $("hatchDesc").textContent = "알이 흔들리고 있어요!";
-  $("hatchEquip").classList.add("hidden");
-  $("hatchModal").classList.remove("hidden");
-  setTimeout(() => {
-    art.innerHTML = ART.pet(p.id);
-    art.firstElementChild.animate([{ transform: "scale(.2)", opacity: 0 }, { transform: "scale(1.15)", opacity: 1 }, { transform: "scale(1)" }], { duration: 500, easing: "ease-out" });
-    $("hatchTitle").innerHTML = `<span class="rar" style="background:${rc}">${RARITY[p.rar].name}</span>${p.name}`;
-    const lv = S.pets[p.id];
-    $("hatchDesc").textContent = result === "new" ? `새로운 펫! ${petFxText(p, lv)}`
-      : result === "up" ? `레벨 업! Lv.${lv} · ${petFxText(p, lv)}` : "이미 최대 레벨이라 마석 3개로 바꿔 드렸어요";
-    $("hatchEquip").classList.toggle("hidden", S.pet === p.id);
-  }, 1500);
+// 알 그림 (금이 간 단계 0~3)
+function eggSVG(stage) {
+  const OL = "#1b1230";
+  const cracks = [
+    "",
+    `<path d="M13 22 L17 25 L15 29 L19 31" fill="none" stroke="${OL}" stroke-width="2"/>`,
+    `<path d="M31 15 L28 20 L32 23 L29 27" fill="none" stroke="${OL}" stroke-width="2"/>`,
+    `<path d="M19 31 L23 28 L27 33 L31 29 L34 32" fill="none" stroke="${OL}" stroke-width="2.2"/><path d="M24 4 L24 0 M38 10 L41 7 M10 10 L7 7" stroke="#fff" stroke-width="2"/>`,
+  ];
+  let c = ""; for (let i = 1; i <= stage; i++) c += cracks[i];
+  return ART.icon.egg().replace("</svg>", c + "</svg>");
 }
+const HATCH_TEXT = [
+  ["두근두근…", "알을 톡톡 두드려 보세요!"],
+  ["금이 갔어요!", "조금만 더!"],
+  ["무언가 움직여요…", "한 번 더!"],
+  ["앗, 빛이…!", ""],
+];
+let hatchTimer = null;
+function startHatch(p, result) {
+  hatching = { p, result, stage: 0 };
+  const art = $("hatchArt");
+  art.style.setProperty("--rc", "#ffffff"); art.style.setProperty("--ro", ".12");
+  art.innerHTML = eggSVG(0);
+  art.firstElementChild.classList.add("wobble");
+  $("hatchTitle").textContent = HATCH_TEXT[0][0];
+  $("hatchHint").textContent = HATCH_TEXT[0][1];
+  $("hatchDesc").textContent = "";
+  $("hatchEquip").parentElement.classList.add("hidden");
+  $("hatchModal").classList.remove("hidden");
+  armHatchTimer();
+}
+function armHatchTimer() { clearTimeout(hatchTimer); hatchTimer = setTimeout(crackEgg, 2200); }   // 두드리지 않아도 천천히 진행
+function crackEgg() {
+  const h = hatching;
+  if (!h || h.stage >= 3) return;
+  h.stage++;
+  const art = $("hatchArt"), rc = RARITY[h.p.rar].color;
+  art.innerHTML = eggSVG(h.stage);
+  const svg = art.firstElementChild;
+  const amp = 8 + h.stage * 6;
+  svg.animate([{ transform: "rotate(0) scale(1)" }, { transform: `rotate(-${amp}deg) scale(1.05)` }, { transform: `rotate(${amp}deg) scale(1.05)` }, { transform: "rotate(0) scale(1)" }], { duration: 380 });
+  svg.classList.add("wobble");
+  $("hatchTitle").textContent = HATCH_TEXT[h.stage][0];
+  $("hatchHint").textContent = HATCH_TEXT[h.stage][1];
+  if (h.stage === 2) { art.style.setProperty("--rc", "#ffffff"); art.style.setProperty("--ro", ".3"); }
+  if (h.stage === 3) {
+    // 마지막 단계: 등급 색으로 빛나며 기대감 ↑ (전설은 더 오래, 더 강하게)
+    art.style.setProperty("--rc", rc); art.style.setProperty("--ro", h.p.rar >= 2 ? ".9" : ".6");
+    clearTimeout(hatchTimer);
+    setTimeout(revealPet, h.p.rar >= 3 ? 1600 : 1000);
+  } else armHatchTimer();
+}
+function revealPet() {
+  const h = hatching;
+  if (!h) return;
+  const p = h.p, rc = RARITY[p.rar].color, art = $("hatchArt");
+  $("flash").animate([{ opacity: .9 }, { opacity: 0 }], { duration: 600, easing: "ease-out" });
+  art.innerHTML = ART.pet(p.id);
+  art.firstElementChild.animate([{ transform: "scale(.2)", opacity: 0 }, { transform: "scale(1.2)", opacity: 1 }, { transform: "scale(1)" }], { duration: 550, easing: "ease-out" });
+  $("hatchTitle").innerHTML = `<span class="rar" style="background:${rc}">${RARITY[p.rar].name}</span>${p.name}`;
+  $("hatchHint").textContent = "";
+  const lv = S.pets[p.id];
+  $("hatchDesc").textContent = h.result === "new" ? `새로운 펫! ${petFxText(p, lv)}`
+    : h.result === "up" ? `레벨 업! Lv.${lv} · ${petFxText(p, lv)}` : "이미 최대 레벨이라 마석 3개로 바꿔 드렸어요";
+  $("hatchEquip").parentElement.classList.remove("hidden");
+  $("hatchEquip").classList.toggle("hidden", S.pet === p.id);
+  hatching = null;
+  drawPet(); refreshPanel(true);   // 이제서야 뒤 화면에 결과 반영
+}
+$("hatchArt").addEventListener("click", () => { if (hatching && hatching.stage < 3) crackEgg(); });
 
 function refreshPanel(force) {
   if (curPanel === "home") renderHome();
   else if (curPanel === "enhance") { updateCards(); $("luckOn").classList.toggle("hidden", !S.luck); }
   else if (curPanel === "shop") renderShop();
   else if (curPanel === "bag") renderBag();
-  else if (curPanel === "pet") renderPet();
+  else if (curPanel === "pet" && !hatching) renderPet();
   // 알림 점: 강화 가능 / 알 보유
   const canEnh = Object.keys(EQ).some(k => { const e = S.eq[k]; if (canPromote(e)) { const c = promoCost(k); return S.gold >= c.gold && S.mana >= c.mana; } return S.gold >= enhCost(k); });
   $("dotEnh").classList.toggle("hidden", !canEnh || curPanel === "enhance");
@@ -1679,7 +1757,7 @@ async function renderHomeRanks() {
 
 $("autoBtn").onclick = () => {
   if (S.auto) { S.auto = false; toast("이 층에서 계속 사냥합니다"); }
-  else { S.auto = true; S.floor++; resetBattle(.4); }
+  else { S.auto = true; S.floor++; resetBattle(WALK_FLOOR); }
 };
 
 // ===== 닉네임 =====
@@ -1774,7 +1852,7 @@ if (new URLSearchParams(location.search).has("board")) {
   document.querySelectorAll("[data-ico]").forEach(el => el.innerHTML = ART.icon[el.dataset.ico]());
   document.querySelectorAll("[data-nav]").forEach(el => el.innerHTML = ART.nav[el.dataset.nav]);
   document.querySelectorAll("[data-art]").forEach(el => el.innerHTML = ART.icon[el.dataset.art]());
-  $("qPotion").innerHTML = ART.icon.potion() + "<b>0</b>";
+  $("qPotion").innerHTML = ART.icon.potion() + `<b>0</b><span class="cd hidden"></span>`;
   $("qRage").innerHTML = ART.icon.rage() + "<b>0</b>";
   $("modalHero").innerHTML = ART.hero(0, 0, 0, GCOLOR);
   if (away !== null && away >= 10) { const r = catchUp(away); reportAway(away, r); }
