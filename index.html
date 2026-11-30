@@ -145,6 +145,41 @@
   #banner.show { animation: bannerAnim 1.3s ease-out; }
   @keyframes bannerAnim { 0% { opacity: 0; transform: scale(.6); } 15% { opacity: 1; transform: scale(1.1); } 30% { transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
 
+  /* 광산 */
+  .mine { display: flex; gap: 12px; align-items: center; }
+  .mineArt { width: 96px; height: 72px; flex-shrink: 0; }
+  .mineArt svg { width: 100%; height: 100%; display: block; }
+  .mineInfo { flex: 1; font-size: 13px; font-weight: 800; }
+  .mineBar { height: 9px; border-radius: 5px; background: #0009; border: 1px solid #7fdbff55; margin-top: 6px; overflow: hidden; }
+  .mineBar i { display: block; height: 100%; background: linear-gradient(90deg, #4ad8ff, #c79bff); transform-origin: left; }
+  #mineCard { position: relative; }
+  /* SSS 등급 */
+  .slotSq.sss { border-color: #fff; box-shadow: 0 0 0 2px #ff6ad5, 0 0 12px #7fdbff, 0 0 20px #ffd166, inset 0 0 8px #0008; background: radial-gradient(circle at 50% 40%, #ff6ad577, #3a1a5a 75%); }
+  .eq .nm.sss { background: linear-gradient(90deg, #ff6ad5, #ffd166, #7fdbff, #3ddc97); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+  /* 엔딩 */
+  #endModal .modalBox { padding-top: 34px; }
+  #endArt { width: 170px; height: 170px; margin: 0 auto; position: relative; }
+  #endArt::before { content: ""; position: absolute; inset: -20px; border-radius: 50%; background: radial-gradient(circle, #ffd16688, #0000 65%); }
+  #endArt svg { width: 100%; height: 100%; position: relative; }
+  .endTitle { font-family: var(--game); font-size: 34px; color: var(--gl); -webkit-text-stroke: 5px #140a26; paint-order: stroke fill; margin-top: 4px; }
+  #endStats { font-size: 13px; line-height: 1.7; margin: 8px 0 14px; }
+  /* 자동 사용 */
+  .autoRow { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #c9973a22; font-size: 12.5px; }
+  .autoRow:last-child { border-bottom: none; }
+  .autoRow > div:first-child { flex: 1; min-width: 0; }
+  .autoRow small { display: block; font-size: 10.5px; opacity: .6; margin-top: 1px; }
+  .seg { display: flex; background: #0008; border-radius: 8px; padding: 2px; flex-shrink: 0; }
+  .seg button { border: none; background: none; color: #aab; font-size: 11px; font-weight: 800; padding: 5px 7px; border-radius: 6px; }
+  .seg button.on { background: linear-gradient(#ffe48a, #f0a92e); color: #4a2a05; }
+  /* 10개 부화 */
+  .h10Grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .h10Cell { border-radius: 10px; padding: 4px 2px 6px; background: radial-gradient(circle at 50% 35%, #2b3570, #0f1530 80%); border: 1.5px solid #c9973a55; min-height: 96px; }
+  .h10Cell.open { border-color: var(--rc); box-shadow: inset 0 0 12px color-mix(in srgb, var(--rc) 40%, transparent); }
+  .h10Cell.r3 { box-shadow: 0 0 0 2px #ffd166, 0 0 16px #ffd166aa; }
+  .h10Art { width: 52px; height: 52px; margin: 0 auto; }
+  .h10Art svg { width: 100%; height: 100%; display: block; }
+  .h10Name { font-size: 9.5px; font-weight: 800; line-height: 1.3; margin-top: 2px; min-height: 2.6em; }
+  .h10Name small { opacity: .7; font-weight: 700; }
   /* 콤보 */
   #combo { position: absolute; right: 14px; top: calc(env(safe-area-inset-top) + 108px); z-index: 4; text-align: right; font-family: var(--game); color: #fff; -webkit-text-stroke: 4px #140a26; paint-order: stroke fill; line-height: 1; transform-origin: right center; }
   #combo b { font-size: 26px; font-weight: 400; }
@@ -189,8 +224,8 @@
   .lowfx .dmg { animation-duration: .5s; }
 
   /* 전투 하단 버튼 */
-  .slots { position: absolute; left: 14px; bottom: 16px; display: flex; gap: 12px; z-index: 4; }
-  .quick { width: 50px; height: 50px; border-radius: 50%; padding: 9px; position: relative; border: none; background: radial-gradient(circle at 50% 35%, #2b3570, #0f1530); box-shadow: 0 0 0 2px #3a2a0a, 0 0 0 4px var(--g), 0 4px 0 4px #000; }
+  .slots { position: absolute; left: 12px; bottom: 16px; display: flex; gap: 11px; z-index: 4; }
+  .quick { width: 46px; height: 46px; border-radius: 50%; padding: 8px; position: relative; border: none; background: radial-gradient(circle at 50% 35%, #2b3570, #0f1530); box-shadow: 0 0 0 2px #3a2a0a, 0 0 0 4px var(--g), 0 4px 0 4px #000; }
   .quick:active { transform: translateY(2px); }
   .quick svg { width: 100%; height: 100%; display: block; }
   .quick b { position: absolute; right: -7px; bottom: -7px; min-width: 22px; height: 20px; border-radius: 10px; background: #0b0f24; border: 1.5px solid var(--g); font-size: 11px; line-height: 17px; text-align: center; padding: 0 3px; }
@@ -421,7 +456,9 @@
     </div>
     <div class="slots">
       <button class="quick" id="qPotion" aria-label="체력 물약"></button>
+      <button class="quick" id="qBig" aria-label="대형 체력 물약"></button>
       <button class="quick" id="qRage" aria-label="분노의 물약"></button>
+      <button class="quick" id="qSand" aria-label="시간의 모래"></button>
     </div>
     <button id="autoBtn"></button>
     <div id="banner"></div>
@@ -430,6 +467,7 @@
 
   <!-- 홈 -->
   <section class="panel" id="p-home">
+    <div class="frame" id="mineCard"></div>
     <div class="frame">
       <div class="charCard">
         <div class="charArt" id="homeHero"></div>
@@ -472,6 +510,11 @@
       <div class="bagGrid" id="bagGrid"></div>
       <div class="bagDetail" id="bagDetail"></div>
     </div>
+    <div class="frame">
+      <div class="fh"><h3>자동 사용</h3></div>
+      <div id="autoBox"></div>
+      <div class="tip" style="text-align:left">자동 사용은 앱을 꺼 둔 동안(방치)에도 똑같이 작동해서 그만큼 물약이 줄어요.</div>
+    </div>
     <div class="tip">몬스터를 쓰러뜨리면 가끔 물약이, 보스에게서는 펫 알이 나와요.</div>
   </section>
 
@@ -482,8 +525,8 @@
     <div class="frame">
       <div class="eggRow">
         <div class="ic" data-art="egg"></div>
-        <div class="info"><b>펫 알 <span id="eggCnt">0</span>개</b><br><span style="opacity:.7">같은 펫이 또 나오면 레벨이 올라 효과가 강해져요</span></div>
-        <button class="b3d" id="hatchBtn">부화</button>
+        <div class="info"><b>펫 알 <span id="eggCnt">0</span>개</b> · <span id="eggPity" style="color:#ffd166;font-weight:800"></span><br><span style="opacity:.7">같은 펫이 또 나오면 레벨이 올라 효과가 강해져요</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><button class="b3d" id="hatchBtn">부화</button><button class="b3d red" id="hatch10Btn">10개 부화</button></div>
       </div>
     </div>
     <div class="petGrid" id="petGrid"></div>
@@ -534,9 +577,12 @@
       <p><b>강화</b> · 골드로 무기·방어구·장신구를 강화하세요. +7부터는 실패하면 단계가 떨어질 수 있어요! 대신 실패할수록 다음 성공률이 올라가고, 가끔 <b>대성공(+2)</b>이 터져요. +10이 되면 마석으로 승급해요.</p>
       <p><b>황금 슬라임</b> · 가끔 나타나는 황금 슬라임을 <b>연타</b>해서 10초 안에 잡으면 큰 보상!</p>
       <p><b>콤보</b> · 쓰러지지 않고 연속 처치하면 콤보가 쌓여 골드 보너스가 붙어요.</p>
-      <p><b>보스</b> · 10층마다 보스가 나와요. 30초 안에 쓰러뜨려야 해요. 막히면 한 층 아래에서 사냥하며 강화한 뒤 다시 도전하세요.</p>
+      <p><b>보스</b> · 10층마다 처음 한 번만 보스가 나오고 보상이 5배예요. 30초 안에 쓰러뜨려야 해요. 100층마다 ★특별 보스!</p>
+      <p><b>보석 광산</b> · 10층을 깨면 열려요. 시간이 지나면 마석이 쌓이고 골드로 레벨업할 수 있어요.</p>
+      <p><b>목표</b> · 1000층의 최종 보스 "탑의 주인"을 쓰러뜨리면 엔딩! 랭킹에 👑 왕관이 붙어요.</p>
       <p><b>물약</b> · 체력 물약은 체력 30%를 회복하고 10초 뒤에 다시 쓸 수 있어요. 분노의 물약은 60초 동안 공격력이 2배!</p>
-      <p><b>펫</b> · 펫 알을 부화시켜 펫을 모으고 장착하면 능력치가 올라가요.</p>
+      <p><b>펫</b> · 펫 알을 부화시켜 펫 10종을 모으고 장착하세요. 같은 펫이 또 나오면 레벨업! 알 30개 안에 전설이 안 나오면 전설 확정.</p>
+      <p><b>자동 사용</b> · 가방에서 체력 물약·네잎클로버·보스전 버프를 자동으로 쓰도록 설정할 수 있어요.</p>
       <p style="margin:0"><b>랭킹</b> · 최고 층 기록으로 다른 참가자와 겨뤄요. 앱을 꺼도 최대 8시간 동안 자동 전투가 이어져요.</p>
     </div>
   </section>
@@ -591,6 +637,29 @@
     <p style="margin:4px 0 6px">직업마다 장점과 단점이 달라요. 나중에 메뉴에서 바꿀 수 있어요.</p>
     <div class="clsList" id="clsList"></div>
     <div class="row"><button class="b3d gray hidden" id="clsCancel" style="flex:1">닫기</button><button class="b3d red" id="clsOk" style="flex:2">이 직업으로 결정</button></div>
+  </div>
+</div>
+
+<!-- 1000층 엔딩 -->
+<div id="endModal" class="modal hidden">
+  <div class="modalBox frame">
+    <div class="mRibbon"><span class="rb"></span><span>1000층 정복</span></div>
+    <div id="endArt"></div>
+    <div class="endTitle">탑의 정복자</div>
+    <p>끝없이 이어질 것 같던 천층의 탑.<br>마침내 탑의 주인을 쓰러뜨리고 정상에 섰다!</p>
+    <div id="endStats"></div>
+    <p style="font-size:12px;opacity:.6">랭킹 이름 옆에 👑 왕관이 붙어요. 탑은 계속 오를 수 있어요.</p>
+    <button class="b3d red" id="endClose" style="width:100%">계속 오르기</button>
+  </div>
+</div>
+
+<!-- 알 10개 부화 -->
+<div id="hatch10Modal" class="modal hidden">
+  <div class="modalBox frame" style="max-width:420px">
+    <div class="mRibbon"><span class="rb"></span><span>10개 부화</span></div>
+    <h2 id="h10Title" style="font-size:18px;margin:4px 0 10px"></h2>
+    <div class="h10Grid" id="h10Grid"></div>
+    <button class="b3d" id="h10Close" style="width:100%;margin-top:12px">확인</button>
   </div>
 </div>
 
@@ -881,6 +950,172 @@ const ART = (() => {
       fangMouth(60, 64, 12) + shine(46, 34, 6, 3)),
   };
 
+  // ── 새 몬스터 (81~1000층) ──
+  Object.assign(T, {
+    mummy: () => wrap(shadow(30) +
+      `<path d="M46 76 L14 72 L14 82 L46 86Z M42 84 L12 88 L12 96 L42 96Z" fill="#e8dcc0"/>` +
+      `<path d="M14 74 L46 78 M13 92 L42 92" stroke="#b8a888" stroke-width="2" fill="none"/>` +
+      `<path d="M40 112 L42 72 Q60 64 78 72 L80 112Z" fill="#e8dcc0"/>` + shade("M66 68 Q74 69 78 72 L80 112 L68 112Z") +
+      `<path d="M42 80 L78 76 M41 90 L79 94 M41 100 L80 98" stroke="#b8a888" stroke-width="2.5" fill="none"/>` +
+      `<path d="M38 50 Q38 22 60 22 Q82 22 82 50 Q82 68 60 68 Q38 68 38 50Z" fill="#efe4c8"/>` + shade("M70 24 Q82 30 82 50 Q82 66 64 68 Q80 50 70 24Z", .14) +
+      `<path d="M39 34 L81 40 M38 58 L82 52 M44 26 L76 30" stroke="#b8a888" stroke-width="2.5" fill="none"/>` +
+      `<path d="M40 44 L80 46 L80 52 L40 50Z" fill="#2a1f14"/>` + glowDot(50, 47.5, 2.6, "#7dff8a") +
+      `<path d="M82 46 Q100 50 104 64 Q96 56 84 54Z" fill="#e8dcc0"/>`),
+
+    cactus: () => wrap(shadow(30) +
+      `<path d="M46 72 L32 72 Q24 72 24 62 L24 50 Q24 42 31 42 Q38 42 38 50 L38 60 L46 60Z" fill="#5fae5a"/>` +
+      `<path d="M74 56 L86 56 Q94 56 94 46 L94 36 Q94 28 87 28 Q80 28 80 36 L80 46 L74 46Z" fill="#5fae5a"/>` +
+      `<path d="M44 112 L44 42 Q44 24 60 24 Q76 24 76 42 L76 112Z" fill="#6cc066"/>` + shade("M66 26 Q76 30 76 42 L76 112 L66 112Z", .18) +
+      `<path d="M52 34 L52 108 M68 34 L68 108" stroke="#3f8a3a" stroke-width="2" fill="none"/>` +
+      `<path d="M44 52 L38 50 M44 80 L38 80 M76 70 L82 70 M76 96 L82 98 M24 56 L19 55 M94 40 L99 39" stroke="${OL}" stroke-width="2"/>` +
+      `<circle cx="60" cy="24" r="7" fill="#ff7aa8"/><circle cx="60" cy="24" r="2.5" fill="#ffe066" stroke="none"/>` +
+      eyes(52, 68, 52, 5.5) + fangMouth(60, 66, 9)),
+
+    frog: (c = "#7cc46a", belly = "#e8f5c8") => wrap(shadow(38) +
+      `<path d="M24 100 Q12 104 14 112 L34 112Z M96 100 Q108 104 106 112 L86 112Z" fill="${c}"/>` +
+      `<ellipse cx="60" cy="84" rx="38" ry="26" fill="${c}"/>` + shade("M78 62 Q98 72 98 86 Q96 108 66 110 Q94 90 78 62Z", .15) +
+      `<ellipse cx="60" cy="94" rx="22" ry="13" fill="${belly}" stroke-width="2.5"/>` +
+      `<circle cx="42" cy="58" r="13" fill="${c}"/><circle cx="78" cy="58" r="13" fill="${c}"/>` +
+      `<circle cx="42" cy="57" r="8" fill="#ffe066"/><rect x="36" y="55" width="12" height="4" rx="2" fill="${OL}" stroke="none"/>` +
+      `<circle cx="78" cy="57" r="8" fill="#ffe066"/><rect x="72" y="55" width="12" height="4" rx="2" fill="${OL}" stroke="none"/>` +
+      `<path d="M32 46 L50 52 M88 46 L70 52" fill="none" stroke-width="4"/>` +
+      `<path d="M30 80 Q60 92 90 80" fill="none" stroke-width="3.5"/><path d="M40 84 Q34 100 46 98 Q52 92 48 86Z" fill="#ff6a8a" stroke-width="2.5"/>` +
+      shine(48, 70, 7, 3)),
+
+    treant: () => wrap(shadow(40) +
+      `<circle cx="36" cy="34" r="20" fill="#3f8a34"/><circle cx="84" cy="34" r="20" fill="#3f8a34"/><circle cx="60" cy="20" r="22" fill="#4f9a3e"/><circle cx="60" cy="40" r="16" fill="#4f9a3e"/>` +
+      `<path d="M42 58 L16 46 L12 52 L38 66Z M78 58 L104 46 L108 52 L82 66Z" fill="#7a5232"/>` +
+      `<path d="M36 112 L42 62 Q40 44 50 38 L70 38 Q80 44 78 62 L84 112 L74 104 L66 112 L58 104 L50 112 L44 104Z" fill="#7a5232"/>` +
+      shade("M68 40 Q80 46 78 62 L84 112 L72 108 Q78 70 68 40Z") +
+      `<path d="M50 90 Q52 100 48 108 M70 92 Q68 100 72 108" stroke="#5a3a22" stroke-width="2.5" fill="none"/>` +
+      `<ellipse cx="51" cy="62" rx="6" ry="7" fill="#2a1a10"/><ellipse cx="69" cy="62" rx="6" ry="7" fill="#2a1a10"/>` +
+      glowDot(51, 63, 2.6, "#ffe066") + glowDot(69, 63, 2.6, "#ffe066") +
+      `<path d="M48 78 L52 74 L56 79 L60 74 L64 79 L68 74 L72 78 L70 84 Q60 88 50 84Z" fill="#2a1a10" stroke-width="2.5"/>` +
+      `<circle cx="20" cy="46" r="7" fill="#4f9a3e"/><circle cx="100" cy="46" r="7" fill="#4f9a3e"/>`),
+
+    pirate: (coat = "#a8243a") => wrap(shadow(30) +
+      `<path d="M22 84 Q8 70 14 52 Q18 64 26 70" fill="none" stroke-width="7"/><path d="M22 84 Q8 70 14 52 Q18 64 26 70" fill="none" stroke="#cfd6e4" stroke-width="3.5"/>` +
+      `<path d="M18 86 L32 80" stroke-width="6"/><path d="M18 86 L32 80" stroke="#ffd166" stroke-width="2.5"/>` +
+      `<path d="M38 112 L40 74 Q60 66 80 74 L82 112Z" fill="${coat}"/>` + shade("M66 70 Q76 71 80 74 L82 112 L68 112Z") +
+      `<path d="M60 74 L60 112" stroke="#ffd166" stroke-width="2.5"/><circle cx="54" cy="84" r="2.5" fill="#ffd166" stroke-width="1.5"/><circle cx="54" cy="96" r="2.5" fill="#ffd166" stroke-width="1.5"/>` +
+      `<path d="M38 50 Q38 24 60 24 Q82 24 82 50 Q82 60 76 64 L76 70 L44 70 L44 64 Q38 60 38 50Z" fill="#efe6d0"/>` +
+      `<path d="M42 44 L58 44 L58 52 Q50 56 42 52Z" fill="${OL}"/><path d="M58 46 L84 36" stroke="${OL}" stroke-width="2.5"/>` +
+      `<ellipse cx="70" cy="48" rx="6" ry="7" fill="${OL}"/>` + glowDot(70, 49, 2.4, "#ff4a4a") +
+      `<path d="M50 62 L70 62 M54 60 L54 68 M60 60 L60 68 M66 60 L66 68" stroke-width="2" fill="none"/>` +
+      `<path d="M28 34 Q60 6 92 34 Q76 28 60 30 Q44 28 28 34Z" fill="#1e1a2a"/><path d="M30 34 Q60 26 90 34" stroke="#ffd166" stroke-width="2" fill="none"/>` +
+      `<circle cx="60" cy="22" r="4" fill="#efe6d0" stroke-width="1.5"/>`),
+
+    robot: (c = "#8a96b0", eye = "#4ad8ff") => wrap(shadow(34) +
+      `<circle cx="44" cy="106" r="7" fill="#3a3f52"/><circle cx="76" cy="106" r="7" fill="#3a3f52"/>` +
+      `<path d="M18 64 L30 64 L30 92 L22 92 L16 86 L22 86 L22 80 L16 80 L18 74Z" fill="${c}"/><path d="M102 64 L90 64 L90 92 L98 92 L104 86 L98 86 L98 80 L104 80 L102 74Z" fill="${c}"/>` +
+      `<rect x="30" y="58" width="60" height="44" rx="8" fill="${c}"/>` + shade("M74 58 L82 58 Q90 58 90 66 L90 94 Q90 102 82 102 L74 102Z") +
+      `<rect x="44" y="70" width="32" height="16" rx="3" fill="#2a2f40"/><circle cx="52" cy="78" r="3" fill="#ff5d73" stroke="none"/><circle cx="60" cy="78" r="3" fill="#ffd166" stroke="none"/><circle cx="68" cy="78" r="3" fill="#3ddc97" stroke="none"/>` +
+      `<path d="M60 22 L60 10" stroke-width="3"/>` + glowDot(60, 9, 3, "#ff5d73") +
+      `<rect x="36" y="22" width="48" height="36" rx="9" fill="${c}"/>` + shade("M72 22 L75 22 Q84 22 84 31 L84 49 Q84 58 75 58 L72 58Z") +
+      `<rect x="42" y="30" width="36" height="20" rx="5" fill="#1a1f2e"/>` +
+      `<rect x="47" y="35" width="10" height="7" rx="2" fill="${eye}" stroke="none"/><rect x="63" y="35" width="10" height="7" rx="2" fill="${eye}" stroke="none"/>` +
+      `<path d="M50 46 L70 46" stroke="${eye}" stroke-width="2"/>` + shine(44, 26, 6, 2.5)),
+
+    vampire: () => wrap(shadow(32) +
+      `<path d="M26 62 L12 112 L108 112 L94 62 L80 70 L60 66 L40 70Z" fill="#1e1424"/><path d="M30 66 L20 108 L36 104Z M90 66 L100 108 L84 104Z" fill="#a8243a"/>` +
+      `<path d="M40 112 L42 74 Q60 66 78 74 L80 112Z" fill="#2a2036"/><path d="M54 72 L60 86 L66 72" fill="#efe6f0" stroke-width="2.5"/><path d="M60 80 L60 90" stroke="#a8243a" stroke-width="3"/>` +
+      `<path d="M34 64 L28 44 L46 60Z M86 64 L92 44 L74 60Z" fill="#a8243a"/>` +
+      `<path d="M38 48 Q38 24 60 24 Q82 24 82 48 Q82 70 60 72 Q38 70 38 48Z" fill="#e8e4f0"/>` + shade("M70 26 Q82 32 82 48 Q82 68 64 72 Q80 50 70 26Z", .12) +
+      `<path d="M36 44 Q34 18 60 16 Q86 18 84 44 Q76 32 60 40 Q44 32 36 44Z" fill="#14101c"/>` +
+      `<path d="M44 46 L56 50 M76 46 L64 50" fill="none" stroke-width="3"/>` +
+      glowDot(51, 53, 2.8, "#ff2a4a") + glowDot(69, 53, 2.8, "#ff2a4a") +
+      `<path d="M50 62 Q60 66 70 62" fill="none" stroke-width="2.5"/><path d="M53 63 L55 69 L57 64Z M67 63 L65 69 L63 64Z" fill="#fff" stroke-width="1.5"/>`),
+
+    wyvern: (c = "#5a9a5a", wing = "#3f6a3f", belly = "#e0e8b0") => wrap(shadow(40) +
+      `<path d="M66 54 Q90 14 116 20 Q104 30 110 40 Q98 40 100 52 Q88 50 86 62Z" fill="${wing}"/>` +
+      `<path d="M58 56 Q40 18 18 22 Q30 32 24 42 Q36 42 34 54 Q44 52 46 64Z" fill="${wing}" opacity=".85"/>` +
+      `<path d="M80 92 Q104 96 112 80 Q104 86 96 84" fill="none" stroke-width="7"/><path d="M80 92 Q104 96 112 80 Q104 86 96 84" fill="none" stroke="${c}" stroke-width="3.5"/>` +
+      `<path d="M48 110 L50 96 M72 110 L70 96" stroke-width="5"/>` +
+      `<ellipse cx="62" cy="84" rx="24" ry="18" fill="${c}"/><ellipse cx="56" cy="88" rx="12" ry="10" fill="${belly}" stroke-width="2"/>` +
+      `<path d="M50 72 Q40 56 38 44 L50 46 Q56 60 62 68Z" fill="${c}"/>` +
+      `<path d="M38 46 Q22 42 14 50 Q20 56 34 56 L46 52 Q48 42 38 40Z" fill="${c}"/>` +
+      `<path d="M16 52 L36 53" stroke-width="2" fill="none"/>` + zigTeeth(18, 32, 53, 3) +
+      `<path d="M40 40 L46 30 L48 42Z" fill="${belly}" stroke-width="2"/>` +
+      `<ellipse cx="34" cy="46" rx="3.5" ry="3" fill="#ffd166" stroke-width="1.5"/><path d="M33 43 L33 49" stroke="${OL}" stroke-width="1.6"/>`),
+
+    star: (c = "#ffd23f") => wrap(`<ellipse cx="60" cy="112" rx="22" ry="4" fill="#0005" stroke="none"/>` +
+      `<circle cx="60" cy="58" r="44" fill="${c}" opacity=".18" stroke="none"/>` +
+      `<path d="M60 12 L72 44 L106 46 L80 66 L90 100 L60 80 L30 100 L40 66 L14 46 L48 44Z" fill="${c}"/>` + shade("M60 12 L72 44 L106 46 L80 66 L90 100 L60 80Z", .12) +
+      `<circle cx="24" cy="24" r="3" fill="#fff" stroke="none"/><circle cx="100" cy="86" r="2.5" fill="#fff" stroke="none"/><circle cx="98" cy="22" r="2" fill="#fff" stroke="none"/>` +
+      eyes(52, 68, 56, 5) + `<path d="M54 68 Q60 72 66 68" fill="none" stroke-width="2.5"/>` + shine(52, 34, 5, 2.5)),
+
+    clockKnight: (armor = "#b8945a", plume = "#4ad8ff") => wrap(shadow(36) +
+      `<path d="M30 62 L18 112 L102 112 L90 62Z" fill="#2a2a3a"/>` +
+      `<path d="M34 112 L36 74 Q60 64 84 74 L86 112Z" fill="${armor}"/>` + shade("M64 68 Q78 70 84 74 L86 112 L66 112Z") +
+      `<circle cx="60" cy="90" r="13" fill="#f6efd8"/><path d="M60 80 L60 90 L68 94" fill="none" stroke-width="3"/><circle cx="60" cy="90" r="2" fill="${OL}"/>` +
+      `<circle cx="30" cy="74" r="12" fill="${armor}"/><circle cx="30" cy="74" r="5" fill="none" stroke-width="2.5"/><circle cx="90" cy="74" r="12" fill="${armor}"/><circle cx="90" cy="74" r="5" fill="none" stroke-width="2.5"/>` +
+      `<path d="M16 112 L20 34 L28 34 L30 112Z" fill="#dfe6f4"/><path d="M10 92 L38 92" stroke-width="7"/><path d="M10 92 L38 92" stroke="${plume}" stroke-width="3"/>` +
+      `<path d="M60 22 Q70 0 96 4 Q78 10 70 26Z" fill="${plume}"/>` +
+      `<path d="M38 66 Q36 20 60 18 Q84 20 82 66 Q60 72 38 66Z" fill="${armor}"/>` + shade("M70 20 Q84 26 82 66 Q76 68 68 69 Q80 44 70 20Z") +
+      `<path d="M42 40 L78 40 L78 49 L42 49Z" fill="${OL}"/>` + glowDot(52, 44.5, 2.5, plume) + glowDot(68, 44.5, 2.5, plume) +
+      `<path d="M60 49 L60 64" fill="none" stroke-width="3"/>` + shine(48, 28, 7, 3)),
+
+    mirror: (frame = "#d9a83a", glass = "#9fc8e8") => wrap(shadow(30) +
+      `<path d="M44 104 L40 112 M76 104 L80 112" stroke-width="5"/>` +
+      `<ellipse cx="60" cy="58" rx="36" ry="48" fill="${frame}"/>` +
+      `<path d="M60 6 L66 14 L60 20 L54 14Z M60 96 L66 104 L60 110 L54 104Z M22 58 L28 52 L28 64Z M98 58 L92 52 L92 64Z" fill="${frame}" stroke-width="2.5"/>` +
+      `<ellipse cx="60" cy="58" rx="27" ry="38" fill="${glass}"/>` +
+      `<path d="M42 30 L52 22 M40 44 L58 26" stroke="#fff" stroke-width="3" opacity=".7"/>` +
+      `<path d="M70 70 L78 78 L74 84 M78 78 L86 76" stroke="${OL}" stroke-width="2" fill="none"/>` +
+      `<path d="M44 54 Q50 48 56 54 Q50 58 44 54Z M64 54 Q70 48 76 54 Q70 58 64 54Z" fill="${OL}"/>` +
+      glowDot(50, 54, 2, "#ff4a8a") + glowDot(70, 54, 2, "#ff4a8a") +
+      `<path d="M48 72 Q60 80 72 72" fill="none" stroke-width="3"/>`),
+
+    voidEye: (c = "#8a4fd0") => {
+      let t = "";
+      for (const [x, d] of [[34, -1], [60, 0], [86, 1]]) t += tube(`M${x} 82 Q${x + d * 10} 98 ${x - d * 4} 110`, "#2a1840", 6);
+      return wrap(`<ellipse cx="60" cy="112" rx="26" ry="4" fill="#0006" stroke="none"/>` + t +
+        `<circle cx="60" cy="54" r="46" fill="${c}" opacity=".2" stroke="none"/>` +
+        `<circle cx="60" cy="54" r="36" fill="#14081f"/><circle cx="60" cy="54" r="36" fill="none" stroke="${c}" stroke-width="4"/>` +
+        `<path d="M30 40 Q44 30 50 44 M90 40 Q76 28 70 42 M34 74 Q46 84 54 72" stroke="${c}" stroke-width="2" fill="none" opacity=".8"/>` +
+        `<ellipse cx="60" cy="56" rx="17" ry="12" fill="#f4efe6"/><circle cx="58" cy="56" r="8" fill="${c}"/><ellipse cx="58" cy="56" rx="2.5" ry="7" fill="${OL}" stroke="none"/>` +
+        `<ellipse cx="38" cy="38" rx="6" ry="4" fill="#f4efe6" stroke-width="2"/><circle cx="37" cy="38" r="2.2" fill="${c}" stroke="none"/>` +
+        `<ellipse cx="84" cy="70" rx="5" ry="3.5" fill="#f4efe6" stroke-width="2"/><circle cx="83" cy="70" r="2" fill="${c}" stroke="none"/>`);
+    },
+
+    towerLord: () => wrap(`<ellipse cx="60" cy="112" rx="48" ry="6" fill="#0008" stroke="none"/>` +
+      `<path d="M38 50 Q6 30 2 4 Q20 24 30 18 Q24 36 40 40Z M82 50 Q114 30 118 4 Q100 24 90 18 Q96 36 80 40Z" fill="#1a0f2a"/>` +
+      `<path d="M38 50 Q14 34 8 14 M82 50 Q106 34 112 14" stroke="#8a4fd0" stroke-width="2" fill="none" opacity=".8"/>` +
+      `<path d="M24 64 L8 112 L112 112 L96 64Z" fill="#2a0c1e"/><path d="M28 70 L16 110 M92 70 L104 110" stroke="#ffd166" stroke-width="2"/>` +
+      `<path d="M36 112 L38 74 Q60 64 82 74 L84 112Z" fill="#2c2438"/>` + shade("M64 68 Q78 70 82 74 L84 112 L66 112Z") +
+      `<path d="M60 76 L70 90 L60 108 L50 90Z" fill="#ff3b5c" stroke-width="2"/>` + glowDot(60, 90, 3, "#ffd166") +
+      `<path d="M12 96 Q16 70 40 68 L44 112 L12 112Z M108 96 Q104 70 80 68 L76 112 L108 112Z" fill="#3e3450"/>` +
+      `<path d="M16 80 L6 66 L24 74Z M104 80 L114 66 L96 74Z" fill="#ffd166"/>` +
+      `<path d="M106 112 L106 34" stroke-width="8"/><path d="M106 112 L106 34" stroke="#ffd166" stroke-width="4"/>` + glowDot(106, 28, 8, "#c79bff") +
+      `<path d="M38 64 Q36 22 60 20 Q84 22 82 64 Q60 70 38 64Z" fill="#1e1830"/>` + shade("M70 22 Q84 28 82 64 L66 67 Q80 44 70 22Z", .25) +
+      `<path d="M42 40 L78 40 L78 50 L42 50Z" fill="#000"/>` + glowDot(52, 45, 3, "#ff3b5c") + glowDot(68, 45, 3, "#ff3b5c") +
+      `<path d="M36 24 L40 2 L50 16 L60 -2 L70 16 L80 2 L84 24 Q60 16 36 24Z" fill="#ffd166"/>` +
+      `<circle cx="60" cy="14" r="4" fill="#ff3b5c" stroke-width="1.5"/><circle cx="45" cy="17" r="2.5" fill="#7fdbff" stroke-width="1.2"/><circle cx="75" cy="17" r="2.5" fill="#7fdbff" stroke-width="1.2"/>`),
+  });
+
+  // 색 변형: SVG 안의 색을 색상환에서 돌려서 새 몬스터처럼 (외곽선·흰색은 유지)
+  function hueShift(svg, deg, sat = 1, light = 0) {
+    if (!deg && sat === 1 && !light) return svg;
+    return svg.replace(/#([0-9a-fA-F]{6})\b/g, (m, h) => {
+      if (m.toLowerCase() === OL) return m;
+      let r = parseInt(h.slice(0, 2), 16) / 255, g = parseInt(h.slice(2, 4), 16) / 255, b = parseInt(h.slice(4, 6), 16) / 255;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+      let H = 0, Sx = 0, L = (mx + mn) / 2;
+      if (mx !== mn) {
+        const d = mx - mn;
+        Sx = L > .5 ? d / (2 - mx - mn) : d / (mx + mn);
+        H = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+        H /= 6;
+      }
+      H = (H + deg / 360 + 1) % 1; Sx = Math.min(1, Sx * sat); L = Math.min(1, Math.max(0, L + light));
+      const f = (p, q, t) => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
+      let R, G, Bc;
+      if (!Sx) R = G = Bc = L;
+      else { const q = L < .5 ? L * (1 + Sx) : L + Sx - L * Sx, p = 2 * L - q; R = f(p, q, H + 1 / 3); G = f(p, q, H); Bc = f(p, q, H - 1 / 3); }
+      return "#" + [R, G, Bc].map(v => Math.round(v * 255).toString(16).padStart(2, "0")).join("");
+    });
+  }
+
   // ── 지역별 몬스터 ──
   const MON = {
     slimeGreen:  () => T.slime("#5fd068"),
@@ -915,10 +1150,117 @@ const ART = (() => {
     guardian:    () => T.golem("#e8d8a8", "#b8945a", "#4ad8ff"),
     fallenAngel: () => T.ghost("#f2ecff", { angel: true, eyeGlow: "#ff3b5c" }),
     elderDragon: () => T.dragon("#f2c94c", "#fff3c4", "#fffaf0", { whisker: true, eye: "#ff5d73" }),
+    // 9 수정 동굴
+    crystalBat:    () => hueShift(T.bat(), 160),
+    pinkCrystal:   () => hueShift(T.crystal(), 100),
+    crystalGolem:  () => T.golem("#9fd8ff", "#5aa0d8", "#ffffff"),
+    crystalGiant:  () => T.brute("#9fd8ff", "#e0f6ff", { horns: true }),
+    // 10 버섯 숲
+    purpleShroom:  () => hueShift(T.mushroom(), 270),
+    pinkSlime:     () => T.slime("#ff9ecf"),
+    toad:          () => T.frog(),
+    elderTreant:   () => T.treant(),
+    // 11 사막 유적
+    cactus:        () => T.cactus(),
+    sandSpider:    () => hueShift(T.spider(), 200, .6, .25),
+    mummy:         () => T.mummy(),
+    pharaoh:       () => hueShift(T.lich(), 150),
+    // 12 피라미드 지하
+    oldMummy:      () => hueShift(T.mummy(), 0, 1, -.12),
+    sandGolem:     () => T.golem("#d8b878", "#8a6a3a", "#ff9f43"),
+    sandSkeleton:  () => hueShift(T.skeleton(), 30, 1.4),
+    sandLord:      () => T.brute("#c9a060", "#e8d0a0", { horns: true, club: true }),
+    // 13 독 늪지
+    poisonFrog:    () => T.frog("#9a4fd0", "#e8d0ff"),
+    toxicSlime:    () => T.slime("#9be03a"),
+    swampZombie:   () => hueShift(T.zombie(), 60),
+    hydra:         () => T.dragon("#4f8a3a", "#c8e8a0", "#2a4a2a", { fins: true, eye: "#ffd23f" }),
+    // 14 고대 정글
+    jungleBird:    () => hueShift(T.bird(), 120),
+    vineImp:       () => T.imp("#5fae5a", { wing: "#2a5a2a" }),
+    sapling:       () => hueShift(T.treant(), 40),
+    jungleWyvern:  () => T.wyvern(),
+    // 15 해적선 무덤
+    pirate:        () => T.pirate(),
+    deepKraken:    () => T.octopus("#5a4fa0"),
+    seaGhost:      () => T.ghost("#9fe8ff", { eyeGlow: "#4ad8ff" }),
+    ghostCaptain:  () => T.pirate("#3a5a8a"),
+    // 16 기계 공장
+    robot:         () => T.robot(),
+    steelGolem:    () => T.golem("#6a7690", "#ffb020", "#ff5d73"),
+    mechEye:       () => hueShift(T.eyeball(), 180),
+    ironTitan:     () => T.robot("#c9a060", "#ff3b5c"),
+    // 17 유령 저택
+    vampire:       () => T.vampire(),
+    purpleGhost:   () => T.ghost("#d8c0ff", { eyeGlow: "#ff4a8a" }),
+    redBat:        () => hueShift(T.bat(), -60),
+    vampireCount:  () => hueShift(T.vampire(), 40),
+    // 18 피의 달 묘원
+    bloodZombie:   () => hueShift(T.zombie(), -110),
+    bloodGhost:    () => T.ghost("#ffb0b8", { eyeGlow: "#ff2a4a" }),
+    bloodSkeleton: () => hueShift(T.skeleton(), -20, 1.4),
+    bloodLich:     () => hueShift(T.lich(), 120),
+    // 19 번개 고원
+    stormBird:     () => hueShift(T.bird(), 40),
+    boltStar:      () => T.star("#ffe14d"),
+    stormGolem:    () => T.golem("#4a5a8a", "#ffe14d", "#ffe14d"),
+    thunderDragon: () => T.dragon("#3a5ad8", "#ffe14d", "#ffe14d", { eye: "#ffe14d" }),
+    // 20 거인의 협곡
+    stoneTroll:    () => T.brute("#8a8a7a", "#b0b0a0", { club: true }),
+    orcBerserker:  () => hueShift(T.goblin({ orc: true }), -30),
+    canyonGolem:   () => T.golem("#a0704a", "#5a3a22", "#ffd166"),
+    mountainGiant: () => T.brute("#6a6a7a", "#9a9aaa", { horns: true, club: true }),
+    // 21 얼음 궁전
+    iceCrystal:    () => hueShift(T.crystal(), 20, 1, .05),
+    frostKnight:   () => hueShift(T.knight(), 180, 1, .15),
+    iceEmpress:    () => hueShift(T.lich(), 200, 1, .1),
+    // 22 용의 둥지
+    redWyvern:     () => T.wyvern("#d8433a", "#7a1a1a", "#ffcf7a"),
+    blackDragon:   () => T.dragon("#2a2438", "#8a4fd0", "#c79bff", { breath: "#c79bff", eye: "#ff3b5c" }),
+    // 23 별빛 신전
+    starSpirit:    () => T.star("#c7b8ff"),
+    starAngel:     () => T.ghost("#fff6d8", { angel: true, eyeGlow: "#ffd23f" }),
+    starEye:       () => hueShift(T.eyeball(), 220),
+    starGuardian:  () => T.golem("#c7b8ff", "#ffd166", "#ffffff"),
+    // 24 시간의 회랑
+    clockKnight:   () => T.clockKnight(),
+    clockBot:      () => T.robot("#c9a060", "#ffd166"),
+    timeShard:     () => T.star("#7fdbff"),
+    timeLord:      () => T.clockKnight("#ffd166", "#ff3b5c"),
+    // 25 거울 미궁
+    mirror:        () => T.mirror(),
+    silverKnight:  () => hueShift(T.knight(), 0, .2, .2),
+    mirrorGhost:   () => T.ghost("#e0f0ff", { eyeGlow: "#ff4a8a" }),
+    mirrorQueen:   () => T.mirror("#c79bff", "#ffb0d8"),
+    // 26 공허의 틈
+    voidEye:       () => T.voidEye(),
+    voidKraken:    () => T.octopus("#3a2058"),
+    voidImp:       () => T.imp("#4a2a6a", { wing: "#14081f" }),
+    voidDevourer:  () => T.voidEye("#ff3b5c"),
+    // 27 천사의 성역
+    holyBird:      () => hueShift(T.bird(), 0, .3, .25),
+    darkAngel:     () => T.ghost("#3a3450", { angel: true, eyeGlow: "#ff3b5c" }),
+    // 28 혼돈의 왕좌
+    chaosDemon:    () => T.imp("#d8433a", { wing: "#14081f" }),
+    chaosKnight:   () => hueShift(T.knight(), -40, 1.3),
+    chaosEye:      () => hueShift(T.eyeball(), -30, 1.2),
+    chaosLord:     () => hueShift(T.demonLord(), 200),
+    // 29 하늘 정원
+    skyWyvern:     () => T.wyvern("#7fb8ff", "#3f6aa8", "#e8f4ff"),
+    skySpirit:     () => T.star("#fff6d8"),
+    skyDragon:     () => T.dragon("#e8f4ff", "#7fdbff", "#7fdbff", { whisker: true, eye: "#4ad8ff" }),
+    // 30 탑의 정상
+    abyssEye:      () => T.voidEye("#ffd166"),
+    darkClock:     () => T.clockKnight("#3a3450", "#ff3b5c"),
+    darkMirror:    () => T.mirror("#3a3450", "#5a3a7a"),
+    towerGate:     () => hueShift(T.towerLord(), 180),
+    // 1000층 최종 보스
+    towerLord:     () => T.towerLord(),
     golden:      () => T.slime("#ffcf3f", { extra: `<path d="M84 52 L87 60 L95 63 L87 66 L84 74 L81 66 L73 63 L81 60Z M30 80 L32 85 L37 87 L32 89 L30 94 L28 89 L23 87 L28 85Z" fill="#fff" stroke-width="1.5"/><path d="M60 40 Q66 30 74 34" fill="none" stroke="#fff" stroke-width="2.5" opacity=".8"/>` }),
   };
   const cache = {};
-  const monster = key => cache[key] ??= (MON[key] ? MON[key]() : "");
+  // hue: 301층 이후 재등장 지역은 색을 돌려서 다른 느낌으로
+  const monster = (key, hue = 0) => cache[key + "|" + hue] ??= (MON[key] ? hueShift(MON[key](), hue) : "");
 
   // ── 주인공 (장비 등급에 따라 외형 변화) ──
   const ARMOR_C = ["#8a6a4a", "#9aa2b0", "#5fa86a", "#4e8fd6", "#9a63d9", "#e08a3a", "#d9485b", "#f2c94c"];
@@ -1004,7 +1346,94 @@ const ART = (() => {
       `<rect x="40" y="150" width="18" height="90" fill="#e8e0c0" opacity=".5"/><rect x="34" y="144" width="30" height="8" fill="#e8e0c0" opacity=".5"/>` +
       ground("#efe8d0") + `<ellipse cx="200" cy="244" rx="230" ry="12" fill="#fff" opacity=".35"/>`),
   ];
-  const scene = i => SCENES[i % SCENES.length]();
+  // ── 새 배경 (9~30번째 지역) ──
+  let seed = 1;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const stars = (n, c = "#fff", maxY = 160, s = 7) => { seed = s; let o = ""; for (let i = 0; i < n; i++) o += `<circle cx="${(rnd() * 400).toFixed(0)}" cy="${(rnd() * maxY).toFixed(0)}" r="${(1 + rnd() * 1.8).toFixed(1)}" fill="${c}" opacity="${(.4 + rnd() * .5).toFixed(2)}"/>`; return o; };
+  const moon = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r * 1.7}" fill="${c}" opacity=".1"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".8"/>`;
+  const shard = (x, b, h, w, c, o = .8) => `<path d="M${x - w} ${b} L${x - w * .6} ${b - h * .7} L${x} ${b - h} L${x + w * .6} ${b - h * .7} L${x + w} ${b}Z" fill="${c}" opacity="${o}"/><path d="M${x} ${b - h} L${x} ${b}" stroke="#fff" stroke-width="1.5" opacity=".35"/>`;
+  const pillar = (x, w, h, c, b = 240) => `<rect x="${x}" y="${b - h}" width="${w}" height="${h}" fill="${c}"/><rect x="${x - 4}" y="${b - h - 8}" width="${w + 8}" height="8" fill="${c}"/>`;
+  const mush = (x, b, h, cap) => `<rect x="${x - 4}" y="${b - h}" width="8" height="${h}" fill="#e8dcc8" opacity=".7"/><path d="M${x - h * .45} ${b - h} Q${x} ${b - h * 1.6} ${x + h * .45} ${b - h}Z" fill="${cap}" opacity=".85"/>`;
+  const tree = (x, b, h, c) => `<rect x="${x - 5}" y="${b - h * .55}" width="10" height="${h * .55}" fill="${c}"/><circle cx="${x}" cy="${b - h * .7}" r="${h * .35}" fill="${c}"/><circle cx="${x - h * .25}" cy="${b - h * .55}" r="${h * .25}" fill="${c}"/><circle cx="${x + h * .25}" cy="${b - h * .55}" r="${h * .25}" fill="${c}"/>`;
+  const gear = (x, y, r, c) => { let d = ""; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; d += `<rect x="${x - 4}" y="${y - r - 7}" width="8" height="10" fill="${c}" transform="rotate(${i * 45} ${x} ${y})"/>`; } return d + `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r * .35}" fill="#000" opacity=".4"/>`; };
+  const bolt = (x, y, c) => `<path d="M${x} ${y} L${x - 14} ${y + 40} L${x - 2} ${y + 38} L${x - 12} ${y + 80} L${x + 14} ${y + 30} L${x + 2} ${y + 32} L${x + 10} ${y}Z" fill="${c}" opacity=".85"/>`;
+  const cloud = (x, y, w, c, o = .2) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w * .3}" fill="${c}" opacity="${o}"/><ellipse cx="${x - w * .4}" cy="${y + 4}" rx="${w * .5}" ry="${w * .25}" fill="${c}" opacity="${o}"/>`;
+  const NEW_SCENES = [
+    // 9 수정 동굴
+    () => sc([20, 90, 170, 250, 330].map((x, i) => `<path d="M${x} 0 L${x + 26} 0 L${x + 13} ${40 + (i % 2) * 30}Z" fill="#0a0820" opacity=".7"/>`).join("") +
+      shard(50, 240, 90, 18, "#7fdbff") + shard(80, 240, 55, 12, "#c79bff") + shard(330, 240, 110, 22, "#c79bff") + shard(365, 240, 60, 12, "#7fdbff") + stars(14, "#bff", 200, 3) + ground("#1a1838")),
+    // 10 버섯 숲
+    () => sc(`<path d="M0 200 Q100 160 200 190 Q300 170 400 196 L400 290 L0 290Z" fill="#000" opacity=".2"/>` +
+      mush(40, 240, 70, "#c03a6a") + mush(90, 240, 40, "#7a4fd0") + mush(310, 240, 90, "#7a4fd0") + mush(365, 240, 50, "#c03a6a") + stars(16, "#ffe9a8", 220, 9) + ground("#2a1f38")),
+    // 11 사막 유적
+    () => sc(moon(320, 50, 24, "#fff3c4") + `<path d="M0 220 Q120 170 240 210 Q330 180 400 200 L400 290 L0 290Z" fill="#c9a060" opacity=".35"/>` +
+      pillar(40, 18, 80, "#a8804a") + pillar(80, 18, 50, "#a8804a") + pillar(330, 18, 95, "#a8804a") + `<rect x="300" y="200" width="70" height="10" fill="#a8804a"/>` + ground("#d8b878")),
+    // 12 피라미드 지하
+    () => sc(`<path d="M120 240 L200 120 L280 240Z" fill="#000" opacity=".3"/><path d="M200 120 L280 240 L240 240Z" fill="#000" opacity=".15"/>` +
+      [40, 360].map(x => `<rect x="${x - 3}" y="150" width="6" height="22" fill="#5a3a22"/><circle cx="${x}" cy="146" r="7" fill="#ffb020"/><circle cx="${x}" cy="146" r="16" fill="#ffb020" opacity=".2"/>`).join("") +
+      `<path d="M0 60 L400 60 M0 110 L400 110" stroke="#000" stroke-width="2" opacity=".2"/>` + ground("#6a5030")),
+    // 13 독 늪지
+    () => sc(`<ellipse cx="120" cy="250" rx="120" ry="14" fill="#7cff4a" opacity=".2"/><ellipse cx="320" cy="256" rx="90" ry="10" fill="#7cff4a" opacity=".2"/>` +
+      tree(40, 240, 110, "#14241a") + tree(360, 240, 90, "#14241a") + [[150, 200], [240, 180], [300, 210]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="#9be03a" stroke-width="2" opacity=".5"/>`).join("") + ground("#1e2a18")),
+    // 14 고대 정글
+    () => sc(tree(30, 240, 150, "#0f3a1a") + tree(110, 240, 100, "#14481e") + tree(300, 240, 130, "#0f3a1a") + tree(380, 240, 160, "#14481e") +
+      [60, 140, 260, 340].map(x => `<path d="M${x} 0 Q${x + 10} 60 ${x} 120" stroke="#2a6a2a" stroke-width="4" fill="none" opacity=".7"/>`).join("") + ground("#1f3a1a")),
+    // 15 해적선 무덤
+    () => sc(moon(80, 50, 22, "#e8f4ff") + `<path d="M220 240 L240 180 L380 180 L400 240Z" fill="#1a1410"/><rect x="300" y="60" width="6" height="120" fill="#1a1410"/><path d="M306 70 L350 90 L306 130Z" fill="#3a3028" opacity=".8"/>` +
+      `<path d="M0 250 Q100 240 200 250 Q300 260 400 248 L400 290 L0 290Z" fill="#0e2a3a"/>` + ground("#1e2a30", 262)),
+    // 16 기계 공장
+    () => sc(gear(60, 80, 30, "#2a2f40") + gear(110, 140, 20, "#343a50") + gear(340, 100, 40, "#2a2f40") +
+      `<rect x="0" y="170" width="400" height="10" fill="#343a50"/><rect x="150" y="40" width="12" height="130" fill="#343a50"/><rect x="240" y="60" width="12" height="110" fill="#343a50"/>` +
+      `<circle cx="156" cy="60" r="4" fill="#ff5d73"/><circle cx="246" cy="80" r="4" fill="#3ddc97"/>` + ground("#2a2a34")),
+    // 17 유령 저택
+    () => sc(moon(320, 60, 26, "#e8e0ff") + `<path d="M40 240 L40 130 L80 90 L120 130 L120 240Z M120 240 L120 160 L180 160 L180 240Z" fill="#120c1a"/>` +
+      `<rect x="70" y="150" width="14" height="20" fill="#ffd166" opacity=".8"/><rect x="140" y="180" width="12" height="16" fill="#ffd166" opacity=".6"/>` +
+      tree(360, 240, 90, "#120c1a") + ground("#1a1424")),
+    // 18 피의 달 묘원
+    () => sc(moon(200, 70, 34, "#ff3b5c") + [[60, 30], [130, 24], [270, 28], [340, 34]].map(([x, h]) => `<path d="M${x - 12} 240 L${x - 12} ${240 - h} Q${x} ${240 - h - 14} ${x + 12} ${240 - h} L${x + 12} 240Z" fill="#1a0a10"/>`).join("") +
+      `<ellipse cx="200" cy="248" rx="220" ry="12" fill="#ff3b5c" opacity=".08"/>` + ground("#1e0c14")),
+    // 19 번개 고원
+    () => sc(cloud(100, 50, 90, "#fff", .15) + cloud(300, 40, 110, "#fff", .15) + bolt(120, 70, "#ffe14d") + bolt(300, 60, "#ffe14d") +
+      `<path d="M0 220 L60 170 L120 210 L200 160 L280 200 L340 170 L400 210 L400 290 L0 290Z" fill="#141a30" opacity=".8"/>` + ground("#2a3048")),
+    // 20 거인의 협곡
+    () => sc(`<path d="M0 0 L90 0 L70 240 L0 240Z M400 0 L300 0 L330 240 L400 240Z" fill="#3a2a20" opacity=".9"/><path d="M90 0 L70 240 L60 240 L80 0Z" fill="#000" opacity=".25"/>` +
+      `<path d="M120 240 L140 200 L160 240Z M260 240 L275 210 L290 240Z" fill="#4a3424"/>` + ground("#5a4030")),
+    // 21 얼음 궁전
+    () => sc([60, 140, 260, 340].map((x, i) => shard(x, 240, 120 + (i % 2) * 40, 16, "#bfe8ff", .55)).join("") +
+      `<path d="M150 240 L150 120 L200 70 L250 120 L250 240Z" fill="#e8f6ff" opacity=".25"/>` + stars(18, "#fff", 230, 5) + ground("#cfe8f8")),
+    // 22 용의 둥지
+    () => sc(`<path d="M0 220 Q60 120 140 170 Q200 90 270 160 Q340 110 400 180 L400 290 L0 290Z" fill="#2a0c08"/>` +
+      `<ellipse cx="200" cy="236" rx="80" ry="14" fill="#5a3a22"/><ellipse cx="180" cy="228" rx="10" ry="13" fill="#ffd166" opacity=".8"/><ellipse cx="210" cy="226" rx="10" ry="13" fill="#ff9f43" opacity=".8"/>` +
+      [[60, 60], [330, 90], [250, 40]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#ffb020"/>`).join("") + ground("#2e1210")),
+    // 23 별빛 신전
+    () => sc(stars(40, "#fff", 200, 11) + pillar(40, 20, 120, "#c7b8ff33") + pillar(340, 20, 120, "#c7b8ff33") +
+      `<path d="M120 240 L120 150 L200 110 L280 150 L280 240Z" fill="#fff" opacity=".08"/>` + ground("#2a2450")),
+    // 24 시간의 회랑
+    () => sc(`<circle cx="200" cy="100" r="70" fill="none" stroke="#ffd166" stroke-width="5" opacity=".35"/><path d="M200 100 L200 50 M200 100 L240 120" stroke="#ffd166" stroke-width="5" opacity=".35"/>` +
+      gear(60, 60, 22, "#3a3040") + gear(340, 180, 26, "#3a3040") + pillar(10, 22, 150, "#2a2434") + pillar(370, 22, 150, "#2a2434") + ground("#2a2434")),
+    // 25 거울 미궁
+    () => sc([50, 140, 260, 350].map(x => `<ellipse cx="${x}" cy="160" rx="26" ry="50" fill="#bfe0ff" opacity=".18" stroke="#d9a83a" stroke-width="3"/>`).join("") +
+      `<path d="M0 80 L400 80" stroke="#bfe0ff" stroke-width="1" opacity=".2"/>` + ground("#2a3040")),
+    // 26 공허의 틈
+    () => sc(stars(30, "#c79bff", 240, 13) + `<path d="M190 0 Q170 80 200 140 Q230 200 190 290 L220 290 Q260 200 230 140 Q200 80 220 0Z" fill="#000"/><path d="M190 0 Q170 80 200 140 Q230 200 190 290" stroke="#c79bff" stroke-width="3" fill="none" opacity=".7"/>` +
+      ground("#0c0614")),
+    // 27 천사의 성역
+    () => sc(`<path d="M100 0 L160 0 L120 240 L60 240Z M240 0 L300 0 L340 240 L280 240Z" fill="#fff" opacity=".08"/>` + cloud(200, 230, 200, "#fff", .3) +
+      pillar(60, 20, 110, "#fff8e0aa") + pillar(320, 20, 110, "#fff8e0aa") + ground("#f2ecd8")),
+    // 28 혼돈의 왕좌
+    () => sc(moon(200, 60, 30, "#ff5d73") + `<path d="M160 240 L160 130 L170 100 L180 130 L190 90 L200 60 L210 90 L220 130 L230 100 L240 130 L240 240Z" fill="#14060c"/>` +
+      `<rect x="175" y="170" width="50" height="40" fill="#5a0c1e"/>` + bolt(60, 40, "#ff3b5c") + bolt(350, 60, "#c79bff") + ground("#1e0814")),
+    // 29 하늘 정원
+    () => sc(cloud(80, 80, 70, "#fff", .35) + cloud(300, 60, 90, "#fff", .35) + cloud(200, 140, 60, "#fff", .25) +
+      `<path d="M60 200 L140 200 L125 228 L75 228Z" fill="#6a6040"/><path d="M60 200 L140 200" stroke="#9ad06a" stroke-width="6"/>` + tree(100, 200, 50, "#5fae5a") +
+      cloud(200, 250, 230, "#fff", .5) + ground("#e8f4ff")),
+    // 30 탑의 정상
+    () => sc(stars(50, "#fff", 230, 17) + `<path d="M0 240 L60 150 L120 240Z M280 240 L340 140 L400 240Z" fill="#14101e"/>` +
+      `<circle cx="200" cy="90" r="60" fill="#c79bff" opacity=".12"/><circle cx="200" cy="90" r="30" fill="#ffd166" opacity=".25"/>` + ground("#1a1428")),
+  ];
+  SCENES.push(...NEW_SCENES);
+  const sceneCache = {};
+  const scene = (i, hue = 0) => sceneCache[i + "|" + hue] ??= hueShift(SCENES[i % SCENES.length](), hue);
 
   // ── 펫 (귀여운 스타일: 눈썹 없음 + 볼터치) ──
   const cute = (x1, x2, y, r = 6) => eyes(x1, x2, y, r, { angry: false }) +
@@ -1054,6 +1483,36 @@ const ART = (() => {
       `<ellipse cx="60" cy="68" rx="13" ry="8" fill="#8fe09a"/><circle cx="55" cy="66" r="1.8" fill="${OL}" stroke="none"/><circle cx="65" cy="66" r="1.8" fill="${OL}" stroke="none"/>` +
       cute(47, 73, 50, 7) + shine(46, 36, 7, 3.5)),
   };
+  Object.assign(PET, {
+    bat: () => wrap(shadow(24) +
+      `<path d="M46 62 Q28 40 10 50 Q18 56 16 64 Q26 62 28 70 Q36 66 44 72Z M74 62 Q92 40 110 50 Q102 56 104 64 Q94 62 92 70 Q84 66 76 72Z" fill="#8a6ad0"/>` +
+      `<path d="M46 46 L42 28 L56 42Z M74 46 L78 28 L64 42Z" fill="#a88ae8"/>` +
+      `<circle cx="60" cy="64" r="22" fill="#a88ae8"/>` + shade("M70 46 Q84 56 80 68 Q76 84 60 86 Q78 70 70 46Z", .15) +
+      `<ellipse cx="60" cy="72" rx="11" ry="9" fill="#e8dcff" stroke-width="2.5"/>` +
+      cute(51, 69, 60, 5.5) + `<path d="M56 74 L58 78 L60 74 L62 78 L64 74" fill="none" stroke-width="2"/>` + shine(48, 50, 5, 2.5)),
+    mole: () => wrap(shadow(30) +
+      `<path d="M30 110 Q24 70 60 64 Q96 70 90 110Z" fill="#8a5a3a"/>` +
+      `<ellipse cx="34" cy="104" rx="10" ry="6" fill="#ffb3a8"/><ellipse cx="86" cy="104" rx="10" ry="6" fill="#ffb3a8"/>` +
+      `<circle cx="60" cy="60" r="26" fill="#9a6a46"/>` + shade("M74 38 Q90 48 86 64 Q82 82 62 86 Q84 64 74 38Z", .15) +
+      `<path d="M34 50 Q34 28 60 28 Q86 28 86 50 Q60 42 34 50Z" fill="#ffd166"/><circle cx="60" cy="38" r="6" fill="#fff6c0" stroke-width="2"/><circle cx="60" cy="38" r="12" fill="#fff6c0" opacity=".3" stroke="none"/>` +
+      `<ellipse cx="60" cy="72" rx="12" ry="9" fill="#ffd9c8"/><ellipse cx="60" cy="68" rx="5" ry="3.5" fill="#ff8a9a"/>` +
+      cute(48, 72, 58, 4.5) +
+      `<path d="M88 98 L96 86 L104 98 L96 108Z" fill="#7fdbff" stroke-width="2.5"/>`),
+    rabbit: () => wrap(shadow(28) +
+      `<path d="M46 40 Q36 2 48 4 Q58 8 56 40Z M74 40 Q84 2 72 4 Q62 8 64 40Z" fill="#fff"/><path d="M48 36 Q42 12 48 10 Q53 14 52 36Z M72 36 Q78 12 72 10 Q67 14 68 36Z" fill="#ffc0d0" stroke="none"/>` +
+      `<ellipse cx="60" cy="92" rx="24" ry="18" fill="#fff"/><circle cx="84" cy="96" r="7" fill="#fff"/>` +
+      `<circle cx="60" cy="58" r="24" fill="#fff"/>` + shade("M72 38 Q86 48 82 62 Q78 80 62 82 Q82 62 72 38Z", .08) +
+      cute(49, 71, 56, 6) + `<path d="M57 66 L63 66 L60 69Z" fill="#ff8fb3" stroke-width="1.5"/><path d="M60 69 Q56 73 53 71 M60 69 Q64 73 67 71" fill="none" stroke-width="2"/>` +
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, y]) => `<circle cx="${30 + x * 5}" cy="${92 + y * 5}" r="5" fill="#5fd068" stroke-width="2"/>`).join("") + `<path d="M30 92 L26 106" stroke="#3a9a4a" stroke-width="2.5"/>`),
+    phoenix: () => wrap(`<ellipse cx="60" cy="104" rx="40" ry="10" fill="#ff9f43" opacity=".3" stroke="none"/>` + shadow(26) +
+      `<path d="M50 96 Q40 112 24 110 Q34 104 36 96 M60 98 Q60 114 48 116 M70 96 Q80 112 96 110 Q86 104 84 96" fill="#ffd23f"/>` +
+      `<path d="M44 70 Q14 54 8 28 Q24 38 30 32 Q30 48 46 58Z M76 70 Q106 54 112 28 Q96 38 90 32 Q90 48 74 58Z" fill="#ff7a1a"/>` +
+      `<path d="M44 66 Q26 54 20 40 M76 66 Q94 54 100 40" stroke="#ffd23f" stroke-width="2.5" fill="none"/>` +
+      `<ellipse cx="60" cy="80" rx="20" ry="22" fill="#ff5a3a"/><ellipse cx="60" cy="86" rx="11" ry="13" fill="#ffd23f" stroke-width="2.5"/>` +
+      `<path d="M54 30 Q56 14 64 8 Q62 22 70 18 Q68 28 66 36Z" fill="#ffd23f"/>` +
+      `<circle cx="60" cy="50" r="18" fill="#ff5a3a"/>` + shade("M68 34 Q80 42 76 54 Q72 66 60 68 Q76 54 68 34Z", .15) +
+      cute(53, 67, 48, 5) + `<path d="M57 56 L63 56 L60 62Z" fill="#ffd23f" stroke-width="2"/>`),
+  });
   const petCache = {};
   const pet = id => petCache[id] ??= (PET[id] ? PET[id]() : "");
 
@@ -1067,6 +1526,18 @@ const ART = (() => {
     luck: () => ic(`<path d="M24 26 Q30 44 36 44" fill="none" stroke-width="4"/><path d="M24 26 Q30 44 36 44" fill="none" stroke="#3a9a4a" stroke-width="2"/>` +
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, y]) => `<circle cx="${24 + x * 8}" cy="${22 + y * 8}" r="8" fill="#5fd068"/>`).join("") +
       `<circle cx="24" cy="22" r="3.5" fill="#ffe14d" stroke-width="2"/>`),
+    bigPotion: () => ic(`<path d="M17 2 H31 V7 H17Z" fill="#a8744a"/><path d="M18 7 H30 V12 Q44 18 44 31 Q44 46 24 46 Q4 46 4 31 Q4 18 18 12Z" fill="#e8f4ff"/>` +
+      `<path d="M6 27 Q24 22 42 27 Q44 44 24 44 Q4 44 6 27Z" fill="#d81e4a" stroke="none"/><path d="M18 7 H30 V12 Q44 18 44 31 Q44 46 24 46 Q4 46 4 31 Q4 18 18 12Z" fill="none"/>` +
+      `<path d="M18 30 V40 M13 35 H23 M30 30 V40 M25 35 H35" stroke="#fff" stroke-width="3"/><path d="M10 21 Q12 16 17 15" stroke="#fff" stroke-width="2.5" fill="none"/>`),
+    haste: () => bottle("#4ad8ff", `<path d="M26 26 L18 36 L24 36 L21 43 L30 32 L24 32Z" fill="#ffe14d" stroke-width="1.5"/>`),
+    guard: () => bottle("#3ddc97", `<path d="M24 26 L31 29 Q31 37 24 42 Q17 37 17 29Z" fill="#fff" stroke-width="1.5"/>`),
+    goldPot: () => bottle("#ffcf3f", `<circle cx="24" cy="35" r="6" fill="#fff3b0" stroke-width="1.5"/><path d="M24 31 V39" stroke="#c98a12" stroke-width="2"/>`),
+    sand: () => ic(`<path d="M10 4 H38 M10 44 H38" stroke-width="5"/><path d="M10 4 H38 M10 44 H38" stroke="#a8744a" stroke-width="2.5"/>` +
+      `<path d="M13 6 Q13 18 24 24 Q35 18 35 6Z M13 42 Q13 30 24 24 Q35 30 35 42Z" fill="#e8f4ff"/>` +
+      `<path d="M17 10 Q24 16 31 10 Q30 16 24 20 Q18 16 17 10Z M15 40 Q24 30 33 40Z" fill="#ffcf3f" stroke="none"/><path d="M24 24 L24 36" stroke="#ffcf3f" stroke-width="1.5"/>`),
+    egg10: () => ic(`<path d="M16 8 Q26 9 27 25 Q27 37 16 37 Q5 37 5 25 Q6 9 16 8Z" fill="#fff4e0"/><path d="M32 12 Q42 13 43 29 Q43 41 32 41 Q21 41 21 29 Q22 13 32 12Z" fill="#fff4e0"/>` +
+      `<circle cx="30" cy="24" r="3" fill="#b58cff" stroke="none"/><circle cx="35" cy="33" r="3.5" fill="#b58cff" stroke="none"/><circle cx="12" cy="20" r="2.5" fill="#b58cff" stroke="none"/>` +
+      `<rect x="20" y="36" width="24" height="11" rx="5" fill="#ff5d73" stroke-width="2"/><text x="32" y="45" font-size="9" font-weight="900" text-anchor="middle" fill="#fff" stroke="none" font-family="sans-serif">×10</text>`),
     egg: () => ic(`<path d="M24 4 Q38 6 40 28 Q40 44 24 44 Q8 44 8 28 Q10 6 24 4Z" fill="#fff4e0"/>` +
       `<circle cx="18" cy="20" r="3.5" fill="#b58cff" stroke="none"/><circle cx="30" cy="30" r="4.5" fill="#b58cff" stroke="none"/><circle cx="17" cy="35" r="2.5" fill="#b58cff" stroke="none"/><circle cx="29" cy="14" r="2" fill="#b58cff" stroke="none"/>` +
       `<path d="M14 14 Q16 9 21 8" stroke="#fff" stroke-width="2.5" fill="none"/>`),
@@ -1093,7 +1564,7 @@ const ART = (() => {
     key: nv(`<circle cx="8" cy="14" r="4"/><path d="M11 12 L20 5 M17 7.5 L19.5 10 M15 9 L17 11.5"/>`),
   };
 
-  return { monster, hero, icon, scene, pet, nav, keys: Object.keys(MON) };
+  return { monster, hero, icon, scene, pet, nav, hueShift, keys: Object.keys(MON) };
 })();
 </script>
 <script>
@@ -1104,7 +1575,7 @@ const HEROES = (() => {
   const shadow = (rx = 30) => `<ellipse cx="60" cy="112" rx="${rx}" ry="5" fill="#0007" stroke="none"/>`;
   const shade = (d, o = .2) => `<path d="${d}" fill="#000" opacity="${o}" stroke="none"/>`;
   const shine = (x, y, rx = 5, ry = 2.5) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".5" stroke="none" transform="rotate(-30 ${x} ${y})"/>`;
-  const ARMOR = ["#8a6a4a", "#9aa2b0", "#5fa86a", "#4e8fd6", "#9a63d9", "#e08a3a", "#d9485b", "#f2c94c"];
+  const ARMOR = ["#8a6a4a", "#9aa2b0", "#5fa86a", "#4e8fd6", "#9a63d9", "#e08a3a", "#d9485b", "#f2c94c", "#e05ac0"];
   const blush = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="4" ry="2" fill="#ff8a9a" opacity=".5" stroke="none"/>`;
   const eye = (x, y, o = {}) =>
     `<ellipse cx="${x}" cy="${y}" rx="${o.rx || 3.6}" ry="${o.ry || 5}" fill="${o.c || OL}" stroke="none"/>` +
@@ -1272,27 +1743,38 @@ const enemyHp   = f => 15 * Math.pow(1.18, f - 1);
 const enemyAtk  = f => 4 * Math.pow(1.17, f - 1);
 const goldDrop  = f => Math.ceil(7.5 * Math.pow(1.175, f - 1));
 const BOSS_HP = 7, BOSS_ATK = 1.8, BOSS_GOLD = 8;
+const bossHpMul = f => f < 100 ? BOSS_HP : Math.max(3, BOSS_HP - (f - 100) / 50);   // 후반 보스는 체력 배율 완화 (300층부터 ×3)
+const BOSS_FAIL_WEAK = .9;   // 보스에게 질 때마다 그 보스 체력 ×0.9 (5번 -41%, 10번 -65%, 20번 -88%) → 영원히 막히는 일 없음
+const BOSS_REWARD = 5;     // 보스 보상 배율 (보스는 10층마다 처음 한 번만)
+const ENH_GROW = 1.17;     // 강화 1단계마다 비용 증가율
+const GRADE_COST = 1.3;      // 등급이 오를 때마다 강화 비용 추가 배율
+const SSS_COST = 9;        // SSS급 강화 비용 배율
+const PROMO_MANA = 1.5;      // 승급 마석 배율
+const SSS_ENH = 1.175;     // SSS급 강화 비용 증가율 (골드 증가율과 같게)
 
-const GRADES = ["F", "E", "D", "C", "B", "A", "S", "SS"];
-const GCOLOR = ["#9aa0a6", "#e8e8e8", "#3ddc97", "#4ea8ff", "#b36bff", "#ff9f43", "#ff5d73", "#ffd166"];
+const GRADES = ["F", "E", "D", "C", "B", "A", "S", "SS", "SSS"];
+const GCOLOR = ["#9aa0a6", "#e8e8e8", "#3ddc97", "#4ea8ff", "#b36bff", "#ff9f43", "#ff5d73", "#ffd166", "#ff6ad5"];
+const SSS_GROW = 1.18;     // SSS급 +10 이후: 강화 1단계마다 능력치 ×1.18 (1000층까지 성장할 수 있게)
+const sssMul = (g, lv) => g === GRADES.length - 1 ? Math.pow(SSS_GROW, Math.max(0, lv - 10)) : 1;
 const MAX_LV = 10;
 const RATE = [1, 1, 1, .95, .9, .8, .7, .6, .5, .4];   // +0→+1 … +9→+10 성공 확률 (SS급 +10 이후는 40%)
 const LAST_G = GRADES.length - 1;
 const rateOf = lv => RATE[lv] ?? .4;
-const canPromote = e => e.lv >= MAX_LV && e.g < LAST_G;   // SS급은 승급 대신 끝없이 강화
+const canPromote = e => e.lv >= MAX_LV && e.g < LAST_G;   // SSS급 무기·방어구는 승급 대신 끝없이 강화
+const isMaxed = slot => slot === "acc" && S.eq.acc.g === LAST_G && S.eq.acc.lv >= MAX_LV;   // SSS 장신구는 +10이 최대
 
 const EQ = {
   weapon: { label: "무기", icon: "🗡️", base: 25,
-    names: ["녹슨 검", "강철 검", "기사의 장검", "미스릴 블레이드", "룬 블레이드", "화염의 마검", "성검 아스칼", "신살검"],
-    val: (g, lv) => 10 * Math.pow(5, g) * (1 + .3 * lv),
+    names: ["녹슨 검", "강철 검", "기사의 장검", "미스릴 블레이드", "룬 블레이드", "화염의 마검", "성검 아스칼", "신살검", "천멸검"],
+    val: (g, lv) => 10 * Math.pow(5, g) * (1 + .3 * Math.min(lv, 10)) * sssMul(g, lv),
     show: v => `공격력 ${fmt(v)}` },
   armor: { label: "방어구", icon: "🛡️", base: 25,
-    names: ["누더기 옷", "가죽 갑옷", "사슬 갑옷", "판금 갑옷", "미스릴 갑주", "용린 갑옷", "성기사의 갑주", "불멸의 갑주"],
-    val: (g, lv) => 100 * Math.pow(5, g) * (1 + .3 * lv),
+    names: ["누더기 옷", "가죽 갑옷", "사슬 갑옷", "판금 갑옷", "미스릴 갑주", "용린 갑옷", "성기사의 갑주", "불멸의 갑주", "천공의 갑주"],
+    val: (g, lv) => 100 * Math.pow(5, g) * (1 + .3 * Math.min(lv, 10)) * sssMul(g, lv),
     show: v => `체력 ${fmt(v)}` },
   acc: { label: "장신구", icon: "💍", base: 22,
-    names: ["나무 반지", "구리 반지", "은빛 반지", "마력의 반지", "현자의 목걸이", "용의 심장", "별의 귀걸이", "신의 눈"],
-    val: (g, lv) => ({ cr: Math.min(.6, .05 + .01 * lv + .05 * g), cd: (1.5 + .1 * lv) * Math.pow(1.35, g) }),
+    names: ["나무 반지", "구리 반지", "은빛 반지", "마력의 반지", "현자의 목걸이", "용의 심장", "별의 귀걸이", "신의 눈", "창세의 보주"],
+    val: (g, lv) => ({ cr: Math.min(.6, .05 + .01 * lv + .05 * g), cd: (1.5 + .1 * Math.min(lv, 10)) * Math.pow(1.35, g) }),
     show: v => `치명타 ${Math.round(v.cr * 100)}% · 치명 피해 ${Math.round(v.cd * 100)}%` },
 };
 
@@ -1330,12 +1812,43 @@ const ZONES = [
   { name: "심연의 바다",   bg: ["#14406a", "#040b14"], mobs: [["angler", "심해 아귀"], ["kraken", "크라켄"], ["drowned", "익사한 영혼"]], boss: ["leviathan", "리바이어던"] },
   { name: "마족의 성",     bg: ["#4c1846", "#130511"], mobs: [["demon", "하급 마족"], ["watcher", "감시자의 눈"], ["darkKnight", "암흑 기사"]], boss: ["demonLord", "마왕군 장군"] },
   { name: "천공의 정원",   bg: ["#3f78b8", "#a9cdea"], mobs: [["thunderbird", "뇌조"], ["guardian", "수호 골렘"], ["fallenAngel", "타락 천사"]], boss: ["elderDragon", "고룡"] },
+  { name: "수정 동굴",     bg: ["#2a2a60", "#0c0c24"], mobs: [["crystalBat", "수정 박쥐"], ["pinkCrystal", "수정 정령"], ["crystalGolem", "수정 골렘"]], boss: ["crystalGiant", "수정 거인"] },
+  { name: "버섯 숲",       bg: ["#3a2458", "#120a1e"], mobs: [["purpleShroom", "환각 버섯"], ["pinkSlime", "분홍 슬라임"], ["toad", "늪 두꺼비"]], boss: ["elderTreant", "고목 정령왕"] },
+  { name: "사막 유적",     bg: ["#8a5a30", "#2a1a0c"], mobs: [["cactus", "성난 선인장"], ["sandSpider", "모래 거미"], ["mummy", "미라"]], boss: ["pharaoh", "사막의 파라오"] },
+  { name: "피라미드 지하", bg: ["#4a3420", "#140c06"], mobs: [["oldMummy", "고대 미라"], ["sandGolem", "사암 골렘"], ["sandSkeleton", "모래 해골"]], boss: ["sandLord", "모래 군주"] },
+  { name: "독 늪지",       bg: ["#2a3a1e", "#0c140a"], mobs: [["poisonFrog", "독개구리"], ["toxicSlime", "맹독 슬라임"], ["swampZombie", "늪 좀비"]], boss: ["hydra", "늪의 히드라"] },
+  { name: "고대 정글",     bg: ["#1e4a24", "#08180a"], mobs: [["jungleBird", "정글 앵무"], ["vineImp", "덩굴 요정"], ["sapling", "나무 정령"]], boss: ["jungleWyvern", "정글 와이번"] },
+  { name: "해적선 무덤",   bg: ["#1a3448", "#060e16"], mobs: [["pirate", "해골 해적"], ["deepKraken", "심해 크라켄"], ["seaGhost", "바다 망령"]], boss: ["ghostCaptain", "망령 선장"] },
+  { name: "기계 공장",     bg: ["#3a3a48", "#121218"], mobs: [["robot", "기계 병사"], ["steelGolem", "강철 골렘"], ["mechEye", "기계의 눈"]], boss: ["ironTitan", "강철 거신"] },
+  { name: "유령 저택",     bg: ["#2e2048", "#0c0818"], mobs: [["vampire", "뱀파이어"], ["purpleGhost", "저택 유령"], ["redBat", "핏빛 박쥐"]], boss: ["vampireCount", "뱀파이어 백작"] },
+  { name: "피의 달 묘원",  bg: ["#4a1424", "#14060a"], mobs: [["bloodZombie", "피의 좀비"], ["bloodGhost", "피의 원혼"], ["bloodSkeleton", "피의 해골"]], boss: ["bloodLich", "피의 리치"] },
+  { name: "번개 고원",     bg: ["#24305a", "#0a0e1e"], mobs: [["stormBird", "폭풍새"], ["boltStar", "번개 정령"], ["stormGolem", "뇌전 골렘"]], boss: ["thunderDragon", "뇌룡"] },
+  { name: "거인의 협곡",   bg: ["#5a3e2a", "#1a120a"], mobs: [["stoneTroll", "바위 트롤"], ["orcBerserker", "오크 광전사"], ["canyonGolem", "협곡 골렘"]], boss: ["mountainGiant", "산맥 거인"] },
+  { name: "얼음 궁전",     bg: ["#3a6a90", "#0e2034"], mobs: [["iceCrystal", "얼음 결정"], ["frostKnight", "서리 기사"], ["yeti", "설인 근위병"]], boss: ["iceEmpress", "얼음 여제"] },
+  { name: "용의 둥지",     bg: ["#5a1e10", "#1a0804"], mobs: [["redWyvern", "붉은 와이번"], ["fireImp", "화염 임프"], ["lavaSlime", "용암 슬라임"]], boss: ["blackDragon", "흑룡"] },
+  { name: "별빛 신전",     bg: ["#2a2468", "#0a0820"], mobs: [["starSpirit", "별의 정령"], ["starAngel", "별의 천사"], ["starEye", "별의 눈"]], boss: ["starGuardian", "별의 수호신"] },
+  { name: "시간의 회랑",   bg: ["#3a3024", "#120e08"], mobs: [["clockKnight", "시계 기사"], ["clockBot", "태엽 인형"], ["timeShard", "시간의 파편"]], boss: ["timeLord", "시간의 지배자"] },
+  { name: "거울 미궁",     bg: ["#2a3a50", "#0a1018"], mobs: [["mirror", "요괴 거울"], ["silverKnight", "은빛 기사"], ["mirrorGhost", "거울 망령"]], boss: ["mirrorQueen", "거울 여왕"] },
+  { name: "공허의 틈",     bg: ["#1a0a2e", "#04020a"], mobs: [["voidEye", "공허의 눈"], ["voidKraken", "공허 크라켄"], ["voidImp", "공허 마족"]], boss: ["voidDevourer", "공허의 포식자"] },
+  { name: "천사의 성역",   bg: ["#8a90b8", "#d8dcf0"], mobs: [["fallenAngel", "타락 천사"], ["holyBird", "성스러운 새"], ["guardian", "성역 골렘"]], boss: ["darkAngel", "타락 대천사"] },
+  { name: "혼돈의 왕좌",   bg: ["#3a0a1e", "#100208"], mobs: [["chaosDemon", "혼돈 마족"], ["chaosKnight", "혼돈 기사"], ["chaosEye", "혼돈의 눈"]], boss: ["chaosLord", "혼돈의 군주"] },
+  { name: "하늘 정원",     bg: ["#5a90d0", "#c8e2f8"], mobs: [["skyWyvern", "하늘 와이번"], ["thunderbird", "뇌조"], ["skySpirit", "하늘 정령"]], boss: ["skyDragon", "천공룡"] },
+  { name: "탑의 정상",     bg: ["#24183a", "#08040e"], mobs: [["abyssEye", "심연의 눈"], ["darkClock", "어둠의 시계기사"], ["darkMirror", "어둠의 거울"]], boss: ["towerGate", "탑의 문지기"] },
 ];
+const FINAL_FLOOR = 1000;
+const FINAL_BOSS = ["towerLord", "탑의 주인"];
+const CYCLE = [{ pre: "", hue: 0 }, { pre: "타락한 ", hue: 140 }, { pre: "저주받은 ", hue: 250 }, { pre: "종말의 ", hue: 320 }];
+// 아직 처음 깨는 10층마다만 보스 (이미 깬 보스 층은 일반 몬스터)
+const isBossFloor = f => f % 10 === 0 && f > S.best;
 const ROMAN = ["", " II", " III", " IV", " V", " VI", " VII", " VIII", " IX", " X"];
 function zoneOf(f) {
-  const i = Math.floor((f - 1) / 10), z = ZONES[i % ZONES.length];
-  const cyc = Math.floor(i / ZONES.length);
-  return { ...z, idx: i % ZONES.length, name: z.name + (ROMAN[cyc] ?? ` ${cyc + 1}`) };
+  let i = Math.floor((f - 1) / 10);
+  if (f > FINAL_FLOOR - 10 && f <= FINAL_FLOOR) i = ZONES.length - 1 + 90;   // 991~1000층: 탑의 정상 (종말)
+  const idx = i % ZONES.length, z = ZONES[idx];
+  const cyc = Math.floor(i / ZONES.length), cy = CYCLE[Math.min(cyc, CYCLE.length - 1)];
+  const extra = cyc >= CYCLE.length ? ROMAN[cyc - CYCLE.length + 2] || ` ${cyc}` : "";
+  const bg = cy.hue ? z.bg.map(c => ART.hueShift(c, cy.hue)) : z.bg;
+  return { ...z, idx, cyc, hue: cy.hue, pre: cy.pre, bg, name: cy.pre + z.name + extra };
 }
 
 // ===== 유틸 =====
@@ -1344,7 +1857,9 @@ const $ = id => { let e = $c[id]; if (!e || !e.isConnected) e = $c[id] = documen
 function fmt(n) {
   n = Math.floor(n);
   if (n < 1e4) return n.toLocaleString();
-  const U = [[1e28, "양"], [1e24, "자"], [1e20, "해"], [1e16, "경"], [1e12, "조"], [1e8, "억"], [1e4, "만"]];
+  if (n >= 1e52) return n.toExponential(2).replace("e+", "e");   // 아주 큰 수는 짧게 (예: 1.23e75)
+  const U = [[1e48, "극"], [1e44, "재"], [1e40, "정"], [1e36, "간"], [1e32, "구"],
+    [1e28, "양"], [1e24, "자"], [1e20, "해"], [1e16, "경"], [1e12, "조"], [1e8, "억"], [1e4, "만"]];
   for (const [v, u] of U) if (n >= v) {
     const x = n / v;
     return (x >= 1000 ? Math.floor(x).toLocaleString() : x.toFixed(x >= 100 ? 0 : x >= 10 ? 1 : 2).replace(/\.0+$|(\.\d*?)0+$/, "$1")) + u;
@@ -1361,10 +1876,12 @@ function fresh(pid, name) {
     pid: pid || newPid(), name: name || "",
     gold: 0, mana: 0, floor: 1, best: 0, bestT: 0, auto: true,
     eq: { weapon: { g: 0, lv: 0 }, armor: { g: 0, lv: 0 }, acc: { g: 0, lv: 0 } },
-    bag: { potion: 2, rage: 0, luck: 0, egg: 1 },   // 시작 선물: 물약 2개 + 펫 알 1개
-    buff: { rage: 0 },                              // 남은 시간(초, 게임 시간 기준)
+    bag: { potion: 2, bigPotion: 0, rage: 0, haste: 0, guard: 0, sand: 0, goldPot: 0, luck: 0, egg: 1 },   // 시작 선물: 물약 2개 + 펫 알 1개
+    buff: { rage: 0, haste: 0, guard: 0, gold: 0 }, // 남은 시간(초, 게임 시간 기준)
+    autoUse: { hp: 0, luck: 0, rage: false, haste: false, guard: false, sand: false },   // 자동 사용 설정
     luck: false, pets: {}, pet: null, cls: null,
     pity: { weapon: 0, armor: 0, acc: 0 }, rank: 0,
+    mine: { lv: 0, stored: 0 }, eggPity: 0, startT: Date.now(), clearT: 0,
     last: Date.now(),
   };
 }
@@ -1376,13 +1893,17 @@ function stats() {
   let atk = EQ.weapon.val(w.g, w.lv) * (1 + p.atk + md("atk"));
   const hp = EQ.armor.val(a.g, a.lv) * (1 + p.hp + md("hp"));
   let { cr, cd } = EQ.acc.val(c.g, c.lv);
-  cr = Math.min(.9, cr + p.cr + md("cr"));
+  cr = cr + p.cr + md("cr");
   cd += md("cd");
-  const spd = Math.max(.3, 1 + p.spd + md("spd")), def = md("def"), dodge = md("dodge");
+  const crOver = Math.max(0, cr - 1);   // 100%를 넘는 치명타 확률은 1%당 치명 피해 +2%로 전환
+  if (crOver) { cr = 1; cd += crOver * 2; }
+  const spd = Math.max(.3, 1 + p.spd + md("spd")) * (S.buff.haste > 0 ? 1.5 : 1);
+  const def = 1 - (1 - md("def")) * (S.buff.guard > 0 ? .5 : 1), dodge = md("dodge");
   // 랭킹용 전투력 (일시 버프 제외): 초당 피해 × 버티는 힘
-  const power = Math.floor(atk * (1 + cr * (cd - 1)) * spd * 10 + hp / (1 - def) / (1 - dodge));
+  const basSpd = Math.max(.3, 1 + p.spd + md("spd")), basDef = md("def");
+  const power = Math.floor(atk * (1 + cr * (cd - 1)) * basSpd * 10 + hp / (1 - basDef) / (1 - dodge));
   if (S.buff.rage > 0) atk *= 2;
-  return { atk, hp, cr, cd, spd, def, dodge, gold: 1 + p.gold + md("gold"), power };
+  return { atk, hp, cr, cd, crOver, spd, def, dodge, gold: (1 + p.gold + md("gold")) * (S.buff.gold > 0 ? 2 : 1), power };
 }
 
 // ===== 전투 (화면과 분리된 순수 로직) =====
@@ -1391,28 +1912,34 @@ let B = { php: 0, e: null, wave: 0, pT: 0, eT: 0, wait: .5, bossT: 0, bossMax: B
 let quiet = false;   // 오프라인 정산 중에는 연출 생략
 
 function resetBattle(wait = WALK_NEXT, walk = true) {
+  B.revived = false;
   B.php = stats().hp; B.e = null; B.wave = 0; B.wait = wait; B.pT = 0; B.eT = 0; B.walk = walk;
 }
 function spawnEnemy() {
-  const f = S.floor, boss = f % 10 === 0, z = zoneOf(f);
+  const f = S.floor, boss = isBossFloor(f), z = zoneOf(f);
   // 황금 몬스터: 가끔 일반 몬스터 대신 등장, 공격하지 않고 10초 뒤 도망 → 연타해서 잡기
-  if (!boss && (!quiet || window.__simGolden) && Math.random() < GOLDEN_CHANCE * (trait("goldenMul") || 1)) {
+  if (!boss && (!quiet || window.__simGolden) && Math.random() < GOLDEN_CHANCE * (trait("goldenMul") || 1) * (1 + petBonus().golden)) {
     const hp = enemyHp(f) * 8;
-    B.e = { icon: "golden", name: "황금 슬라임", hp, max: hp, atk: 0, boss: false, golden: true };
+    B.e = { icon: "golden", name: "황금 슬라임", hp, max: hp, atk: 0, boss: false, golden: true, hue: 0 };
     B.pT = 0; B.eT = 0; B.goldT = GOLDEN_TIME;
     fx("spawn"); fx("golden");
     return;
   }
-  const [icon, name] = boss ? z.boss : z.mobs[Math.floor(Math.random() * z.mobs.length)];
-  const hp = enemyHp(f) * (boss ? BOSS_HP : 1);
-  B.e = { icon, name, hp, max: hp, atk: enemyAtk(f) * (boss ? BOSS_ATK : 1), boss };
+  const final = boss && f === FINAL_FLOOR, special = boss && f % 100 === 0;
+  const [icon, nm] = final ? FINAL_BOSS : boss ? z.boss : z.mobs[Math.floor(Math.random() * z.mobs.length)];
+  const name = final ? nm : (special ? "★" : "") + z.pre + nm;
+  const weak = boss ? 1 - Math.max(.02, Math.pow(BOSS_FAIL_WEAK, S.bossFail || 0)) : 0;
+  const hp = enemyHp(f) * (boss ? bossHpMul(f) * (final ? 3 : special ? 2 : 1) * (1 - weak) : 1);
+  B.e = { icon, name, hp, max: hp, atk: enemyAtk(f) * (boss ? BOSS_ATK : 1), boss, special, final, weak, hue: final ? 0 : z.hue };
   B.pT = 0; B.eT = 0; B.bossMax = BOSS_TIME + trait("bossTime"); B.bossT = B.bossMax;
   fx("spawn");
 }
 
 function update(dt) {
-  if (S.buff.rage > 0) S.buff.rage = Math.max(0, S.buff.rage - dt);
+  for (const k in S.buff) if (S.buff[k] > 0) S.buff[k] = Math.max(0, S.buff[k] - dt);
+  autoUseTick();
   if (B.potCd > 0) B.potCd = Math.max(0, B.potCd - dt);
+  mineTick(dt);
   if (B.wait > 0) { B.wait -= dt; if (B.wait <= 0) spawnEnemy(); return; }
   const st = stats();
   if (B.e.boss && (B.bossT -= dt) <= 0) return lose("시간 초과!");
@@ -1454,12 +1981,16 @@ function damageEnemy(dmg, crit, st, tap) {
     B.e.hp = 0; B.wait = WALK_NEXT; B.walk = true;
     return true;
   }
-  const gold = goldDrop(f) * (B.e.boss ? BOSS_GOLD : 1) * st.gold * (1 + comboBonus());
+  // 보스는 처음 깰 때 한 번만 나오는 대신 보상 5배 (100층마다 특별 보스는 2배 더)
+  const bm = B.e.boss ? BOSS_REWARD * (B.e.special ? 2 : 1) : 1;
+  const gold = goldDrop(f) * (B.e.boss ? BOSS_GOLD : 1) * bm * st.gold * (1 + comboBonus());
   S.gold += gold;
   if (B.e.boss) {
-    S.mana += 1 + 2 * Math.floor(f / 10);
-    addItem("potion", 1);
-    if (Math.random() < .3) addItem("egg", 1, true);
+    const mana = (1 + 2 * Math.floor(f / 10)) * bm;
+    S.mana += mana;
+    addItem("potion", bm);
+    addItem("egg", 1 + (Math.random() < .5 ? 1 : 0) + (B.e.special ? 1 : 0));
+    fx("bossLoot", { mana, gold });
   } else {
     if (Math.random() < .05) S.mana += 1 + Math.floor(f / 20);
     if (Math.random() < .03) addItem("potion", 1, true);
@@ -1478,20 +2009,27 @@ function hitPlayer() {
   B.php -= dmg;
   fx("hurt", { dmg });
   if (B.php > 0) return false;
+  // 불사조: 층마다 한 번 부활
+  const rv = petBonus().revive;
+  if (rv && !B.revived) { B.revived = true; B.php = st.hp * rv; fx("revive"); return false; }
   lose("쓰러졌다…");
   return true;
 }
 
 function clearFloor() {
-  const f = S.floor;
+  const f = S.floor, wasBoss = B.e && B.e.boss;
   if (f > S.best) { S.best = f; S.bestT = Date.now(); scheduleSubmit(); }
-  fx("clear", { f });
+  if (wasBoss) S.bossFail = 0;
+  if (S.best >= MINE_UNLOCK && !S.mine.lv) { S.mine.lv = 1; fx("mineOpen"); }
+  fx("clear", { f, boss: wasBoss });
+  if (f === FINAL_FLOOR && !S.clearT) { S.clearT = Date.now(); save(); fx("ending"); }
   if (S.auto) S.floor++;
   resetBattle(WALK_FLOOR);
 }
 
 function lose(reason) {
   const f = S.floor;
+  if (B.e && B.e.boss) S.bossFail = (S.bossFail || 0) + 1;   // 다음 도전 때 보스 약화
   S.floor = Math.max(1, f - 1);
   S.auto = false;   // 패배하면 아래층에서 사냥하며 강화 → 직접 재도전
   if (B.combo >= COMBO_STEP) fx("comboBreak", { n: B.combo });
@@ -1502,23 +2040,30 @@ function lose(reason) {
 }
 
 // ===== 강화 / 승급 =====
-const enhCost = slot => { const e = S.eq[slot]; return Math.ceil(EQ[slot].base * Math.pow(1.17, e.g * 10 + e.lv)); };
+const enhCost = slot => {
+  const e = S.eq[slot];
+  if (e.g === LAST_G)   // SSS: 골드 수입과 같은 속도로 비용이 올라 1000층까지 꾸준한 속도로 성장
+    return Math.ceil(EQ[slot].base * Math.pow(ENH_GROW, e.g * 10) * Math.pow(GRADE_COST, e.g) * SSS_COST * Math.pow(SSS_ENH, e.lv));
+  return Math.ceil(EQ[slot].base * Math.pow(ENH_GROW, e.g * 10 + e.lv) * Math.pow(GRADE_COST, e.g));
+};
 const pityBonus = slot => Math.min(PITY_MAX, (S.pity[slot] || 0) * PITY_STEP);
-const enhRate = (e, slot) => Math.min(1, rateOf(e.lv) + (S.luck ? .2 : 0) + pityBonus(slot));
-const promoCost = slot => { const e = S.eq[slot]; return { gold: enhCost(slot) * 2, mana: 3 + e.g * 3 }; };
+const enhRate = (e, slot) => Math.min(1, rateOf(e.lv) + (S.luck ? .2 : 0) + pityBonus(slot) + petBonus().enh);
+const promoCost = slot => { const e = S.eq[slot]; return { gold: enhCost(slot) * 2, mana: Math.ceil((3 + e.g * 3) * PROMO_MANA) }; };
 
 function enhance(slot) {
   const e = S.eq[slot];
   if (canPromote(e)) return promote(slot);
+  if (isMaxed(slot)) return;
   const c = enhCost(slot);
   if (S.gold < c) return;
   S.gold -= c;
+  autoLuck(slot);
   const ok = Math.random() < enhRate(e, slot);
   S.luck = false;   // 부적은 성공/실패와 상관없이 1회 사용
   const hp0 = stats().hp;
   let res;
   if (ok) {
-    const cap = e.g < LAST_G ? MAX_LV : Infinity;
+    const cap = e.g < LAST_G || slot === "acc" ? MAX_LV : Infinity;
     const before = e.lv;
     e.lv = Math.min(cap, e.lv + (Math.random() < GREAT_CHANCE ? 2 : 1));
     res = e.lv - before >= 2 ? "great" : "ok";
@@ -1543,17 +2088,57 @@ function promote(slot) {
   fx("promo", { slot });
 }
 
+// ===== 보석 광산 =====
+//  10층을 깨면 열림. 시간이 지나면 마석이 쌓이고(꺼져 있어도), 골드로 레벨업.
+const MINE_UNLOCK = 10, MINE_MAX = 20, MINE_HOURS = 8;
+const mineRate = lv => lv ? 2 * Math.pow(1.4, lv - 1) * (1 + petBonus().mine) : 0;   // 시간당 마석 (두더지 펫 보너스 포함)
+const mineCap = lv => Math.round(mineRate(lv) * MINE_HOURS);         // 최대 보관량 (8시간 분량)
+const mineCost = lv => Math.ceil(2000 * Math.pow(3, lv - 1));        // lv → lv+1 골드
+function mineTick(dt) {
+  const m = S.mine;
+  if (m.lv) m.stored = Math.min(mineCap(m.lv), m.stored + mineRate(m.lv) * dt / 3600);
+}
+function mineCollect() {
+  const n = Math.floor(S.mine.stored);
+  if (n < 1) return toast("아직 캔 마석이 없어요. 조금만 기다려 주세요");
+  S.mine.stored -= n; S.mana += n;
+  flyIcons(Math.min(8, 2 + Math.floor(n / 3)), ART.icon.mana(), $("mineArt"), $("hudMana"));
+  floatText($("mineCard"), `마석 +${n}`, "crit");
+  SFX.play("great");
+  refreshPanel(true);
+}
+function mineUp() {
+  const m = S.mine;
+  if (!m.lv || m.lv >= MINE_MAX) return;
+  const c = mineCost(m.lv);
+  if (S.gold < c) return;
+  S.gold -= c; m.lv++;
+  toast(`보석 광산 Lv.${m.lv}! 시간당 마석 ${mineRate(m.lv).toFixed(1)}개`);
+  SFX.play("promo");
+  refreshPanel(true);
+}
+
 // ===== 아이템 / 상점 =====
 const ITEMS = {
-  potion: { name: "체력 물약",   desc: "체력을 30% 회복해요. (재사용 대기 10초)" },
-  rage:   { name: "분노의 물약", desc: "60초 동안 공격력이 2배가 돼요." },
-  luck:   { name: "행운의 부적", desc: "다음 강화 1회의 성공률이 +20% 올라가요." },
-  egg:    { name: "펫 알",       desc: "부화하면 랜덤으로 펫을 얻어요." },
+  potion:    { name: "체력 물약",       desc: "체력을 30% 회복해요. (재사용 대기 10초)" },
+  bigPotion: { name: "대형 체력 물약",  desc: "체력을 60% 회복해요. (체력 물약과 대기시간 공유)" },
+  rage:      { name: "분노의 물약",     desc: "60초 동안 공격력 2배" },
+  haste:     { name: "신속의 물약",     desc: "60초 동안 공격 속도 +50%" },
+  guard:     { name: "수호의 물약",     desc: "60초 동안 받는 피해 -50%" },
+  sand:      { name: "시간의 모래",     desc: "보스전 제한 시간 +10초 (보스전 중에만)" },
+  goldPot:   { name: "황금의 물약",     desc: "5분 동안 골드 2배" },
+  luck:      { name: "행운의 부적",     desc: "다음 강화 1회의 성공률 +20%" },
+  egg:       { name: "펫 알",           desc: "부화하면 랜덤으로 펫을 얻어요." },
+  egg10:     { name: "펫 알 10개 묶음", desc: "알 10개를 마석 45개에 (1개 무료!)", shopOnly: true },
 };
-const ITEM_IDS = Object.keys(ITEMS);
+const ITEM_IDS = Object.keys(ITEMS).filter(k => !ITEMS[k].shopOnly);   // 가방에 들어가는 것
+const SHOP_IDS = Object.keys(ITEMS);
+const BUFF_TIME = { rage: 60, haste: 60, guard: 60, goldPot: 300 };
+const BUFF_KEY = { rage: "rage", haste: "haste", guard: "guard", goldPot: "gold" };
 function shopPrice(id) {
   const g = goldDrop(Math.max(1, S.best));
-  return { potion: { gold: g * 3 }, rage: { gold: g * 20 }, luck: { gold: g * 12 }, egg: { mana: 5 } }[id];
+  return { potion: { gold: g * 3 }, bigPotion: { gold: g * 8 }, rage: { gold: g * 20 }, haste: { gold: g * 20 }, guard: { gold: g * 20 },
+    sand: { gold: g * 30 }, goldPot: { gold: g * 40 }, luck: { gold: g * 12 }, egg: { mana: 5 }, egg10: { mana: 45 } }[id];
 }
 function addItem(id, n = 1, announce = false) {
   S.bag[id] = Math.min(999, (S.bag[id] || 0) + n);
@@ -1563,30 +2148,63 @@ function buyItem(id) {
   const p = shopPrice(id);
   if ((p.gold || 0) > S.gold || (p.mana || 0) > S.mana) return;
   S.gold -= p.gold || 0; S.mana -= p.mana || 0;
-  addItem(id);
+  if (id === "egg10") addItem("egg", 10); else addItem(id);
   toast(`${ITEMS[id].name} 구매 완료!`);
   refreshPanel(true);
 }
-function useItem(id) {
-  if (!(S.bag[id] > 0)) return;
-  const st = stats();
-  if (id === "potion") {
-    if (B.potCd > 0) return toast(`${Math.ceil(B.potCd)}초 뒤에 다시 쓸 수 있어요`);
-    if (B.php >= st.hp) return toast("이미 체력이 가득해요");
-    const heal = Math.min(st.hp - B.php, st.hp * POTION_HEAL);
-    B.php += heal; B.potCd = POTION_CD; SFX.play("potion");
-    floatText(pUnit, "+" + fmt(heal), "heal");
-  } else if (id === "rage") {
-    S.buff.rage = Math.min(600, S.buff.rage + 60);
-    banner("분노 폭발! 공격력 2배", "#ffb020");
+// auto: 자동 사용이면 안내 문구 없이 조용히 실패
+function useItem(id, auto) {
+  if (!(S.bag[id] > 0)) return false;
+  const st = stats(), say = msg => { if (!auto) toast(msg); return false; };
+  const show = !quiet;
+  if (id === "potion" || id === "bigPotion") {
+    if (B.potCd > 0) return say(`${Math.ceil(B.potCd)}초 뒤에 다시 쓸 수 있어요`);
+    if (B.php >= st.hp) return say("이미 체력이 가득해요");
+    const heal = Math.min(st.hp - B.php, st.hp * (id === "bigPotion" ? .6 : POTION_HEAL) * (1 + petBonus().potion));
+    B.php += heal; B.potCd = POTION_CD;
+    if (show) { SFX.play("potion"); floatText(pUnit, "+" + fmt(heal), "heal"); }
+  } else if (BUFF_TIME[id]) {
+    const k = BUFF_KEY[id];
+    S.buff[k] = Math.min(600, (S.buff[k] || 0) + BUFF_TIME[id]);
+    if (show) banner({ rage: "분노 폭발! 공격력 2배", haste: "신속! 공격 속도 +50%", guard: "수호! 받는 피해 -50%", goldPot: "황금의 기운! 골드 2배" }[id], "#ffb020");
+  } else if (id === "sand") {
+    if (!(B.e && B.e.boss && B.wait <= 0)) return say("보스전 중에만 쓸 수 있어요");
+    B.bossT += 10; B.bossMax = Math.max(B.bossMax, B.bossT);
+    if (show) banner("시간의 모래! +10초", "#7fdbff");
   } else if (id === "luck") {
-    if (S.luck) return toast("이미 행운의 부적이 적용 중이에요");
-    S.luck = true; toast("다음 강화 성공률 +20%");
+    if (S.luck) return say("이미 행운의 부적이 적용 중이에요");
+    S.luck = true; if (!auto) toast("다음 강화 성공률 +20%");
   } else if (id === "egg") {
-    return hatch();
+    hatch(); return true;
   }
   S.bag[id]--;
-  refreshPanel(true);
+  if (S.bag[id] === 0 && auto) outOf(id);
+  if (show) refreshPanel(true);
+  return true;
+}
+// ===== 자동 사용 =====
+const warned = {};
+function outOf(id) { if (!warned[id]) { warned[id] = 1; toast(`${ITEMS[id].name}이(가) 다 떨어졌어요 (자동 사용)`); } }
+function autoUseTick() {
+  const A = S.autoUse;
+  if (!B.e || B.wait > 0) return;
+  // 체력 물약: 설정한 체력 이하일 때 (작은 것 먼저)
+  if (A.hp && B.potCd <= 0 && B.php < stats().hp * A.hp / 100) {
+    if (!useItem("potion", true)) useItem("bigPotion", true);
+  }
+  if (B.e.boss) {
+    // 보스전 버프: 켜 둔 것 중 꺼져 있는 것만
+    for (const id of ["rage", "haste", "guard"]) if (A[id] && !(S.buff[BUFF_KEY[id]] > 0)) { if (S.bag[id] > 0) useItem(id, true); else outOf(id); }
+    // 시간의 모래: 5초 남았는데 보스가 살아 있으면
+    if (A.sand && B.bossT < 5 && B.e.hp > 0) { if (S.bag.sand > 0) useItem("sand", true); else outOf("sand"); }
+  }
+}
+// 네잎클로버(행운의 부적) 자동: 강화 직전에 적용
+function autoLuck(slot) {
+  const mode = S.autoUse.luck, e = S.eq[slot];
+  if (!mode || S.luck || canPromote(e) || isMaxed(slot) || rateOf(e.lv) >= 1) return;
+  if (mode === 1 && e.lv < DROP_FROM) return;
+  if (S.bag.luck > 0) { S.bag.luck--; S.luck = true; } else outOf("luck");
 }
 
 // ===== 펫 =====
@@ -1596,31 +2214,41 @@ const RARITY = [
   { name: "영웅", color: "#c07bff", w: 12 },
   { name: "전설", color: "#ffd166", w: 3 },
 ];
-const STAT_NAME = { atk: "공격력", hp: "체력", gold: "골드 획득", spd: "공격 속도", cr: "치명타 확률" };
+const STAT_NAME = { atk: "공격력", hp: "체력", gold: "골드 획득", spd: "공격 속도", cr: "치명타 확률", potion: "물약 회복량", mine: "광산 생산",
+  enh: "강화 성공률", golden: "황금 슬라임 출현", revive: "부활 체력" };
 const PETS = [
-  { id: "slime",  name: "꼬마 슬라임",   rar: 0, fx: { gold: .15 } },
-  { id: "fox",    name: "불꽃 여우",     rar: 0, fx: { atk: .10 } },
-  { id: "turtle", name: "바위 거북",     rar: 1, fx: { hp: .30 } },
-  { id: "chick",  name: "번개 병아리",   rar: 1, fx: { spd: .12 } },
-  { id: "cat",    name: "그림자 고양이", rar: 2, fx: { cr: .06, atk: .10 } },
-  { id: "dragon", name: "아기 드래곤",   rar: 3, fx: { atk: .25, gold: .25 } },
+  { id: "slime",   name: "꼬마 슬라임",   rar: 0, fx: { gold: .10 } },
+  { id: "fox",     name: "불꽃 여우",     rar: 0, fx: { atk: .08 } },
+  { id: "bat",     name: "꼬마 박쥐",     rar: 0, fx: { potion: .15 } },
+  { id: "turtle",  name: "바위 거북",     rar: 1, fx: { hp: .20 } },
+  { id: "chick",   name: "번개 병아리",   rar: 1, fx: { spd: .08 } },
+  { id: "mole",    name: "보석 두더지",   rar: 1, fx: { mine: .20 } },
+  { id: "cat",     name: "그림자 고양이", rar: 2, fx: { cr: .05, atk: .08 } },
+  { id: "rabbit",  name: "행운의 토끼",   rar: 2, fx: { enh: .02, golden: .20 } },
+  { id: "dragon",  name: "아기 드래곤",   rar: 3, fx: { atk: .20, gold: .20 } },
+  { id: "phoenix", name: "불사조",        rar: 3, fx: { hp: .15, revive: .30 } },
 ];
 const PET_MAX = 10;
+const LEGEND_PITY = 30;
 const petById = id => PETS.find(p => p.id === id);
-const petMul = lv => 1 + .5 * (lv - 1);   // 레벨 1: 100%, 레벨 10: 550%
+const petMul = lv => 1 + .25 * (lv - 1);   // 레벨 1: 100%, 레벨 10: 325%
+const petVal = (k, v, lv) => k === "revive" ? Math.min(.75, v + .05 * (lv - 1)) : v * petMul(lv);   // 부활은 30% → 75%
 function petBonus() {
-  const b = { atk: 0, hp: 0, cr: 0, spd: 0, gold: 0 };
+  const b = { atk: 0, hp: 0, cr: 0, spd: 0, gold: 0, potion: 0, mine: 0, enh: 0, golden: 0, revive: 0 };
   const p = S.pet && petById(S.pet), lv = S.pets[S.pet];
-  if (p && lv) for (const k in p.fx) b[k] += p.fx[k] * petMul(lv);
+  if (p && lv) for (const k in p.fx) b[k] += petVal(k, p.fx[k], lv);
   return b;
 }
-const petFxText = (p, lv) => Object.entries(p.fx).map(([k, v]) => `${STAT_NAME[k]} +${Math.round(v * petMul(lv) * 100)}%`).join(", ");
+const petFxText = (p, lv) => Object.entries(p.fx).map(([k, v]) => k === "revive" ? `쓰러지면 부활 (체력 ${Math.round(petVal(k, v, lv) * 100)}%)` : `${STAT_NAME[k]} +${(petVal(k, v, lv) * 100).toFixed(k === "enh" ? 1 : 0).replace(/\.0$/, "")}%`).join(", ");
 let hatched = null, hatching = null;
-function hatch() {
-  if (!(S.bag.egg > 0) || hatching) return;
+// 알 1개 굴리기 (결과를 바로 저장)
+function rollPet() {
   S.bag.egg--;
   let r = Math.random() * 100, rar = 0;
   for (; rar < RARITY.length - 1; rar++) { if (r < RARITY[rar].w) break; r -= RARITY[rar].w; }
+  // 전설 천장: 알 30개 안에 전설이 안 나오면 30번째는 전설 확정
+  if ((S.eggPity || 0) >= LEGEND_PITY - 1) rar = RARITY.length - 1;
+  S.eggPity = rar === RARITY.length - 1 ? 0 : (S.eggPity || 0) + 1;
   const pool = PETS.filter(p => p.rar === rar), p = pool[Math.floor(Math.random() * pool.length)];
   const before = S.pets[p.id] || 0;
   let result;
@@ -1628,9 +2256,21 @@ function hatch() {
   else if (before < PET_MAX) { S.pets[p.id] = before + 1; result = "up"; }
   else { S.mana += 3; result = "max"; }
   if (!S.pet) S.pet = p.id;
+  return { p, result, lv: S.pets[p.id] };
+}
+function hatch() {
+  if (!(S.bag.egg > 0) || hatching) return;
+  const { p, result } = rollPet();
   hatched = p;
   save();   // 결과는 바로 저장하되, 화면에는 부화 연출이 끝난 뒤에 보여줌
   startHatch(p, result);
+}
+function hatch10() {
+  if (!(S.bag.egg >= 10) || hatching) return;
+  const res = [];
+  for (let i = 0; i < 10; i++) res.push(rollPet());
+  save();
+  startHatch10(res);
 }
 function equipPet(id) {
   if (!S.pets[id]) return;
@@ -1653,12 +2293,12 @@ function catchUp(sec) {
 }
 
 // ===== 그림 그리기 =====
-function monsterArt(key) {
-  return CUSTOM_ART[key] ? `<img src="${CUSTOM_ART[key]}" alt="">` : ART.monster(key);
+function monsterArt(key, hue) {
+  return CUSTOM_ART[key] ? `<img src="${CUSTOM_ART[key]}" alt="">` : ART.monster(key, hue || 0);
 }
 function showEnemy() {
   if (!B.e) return;
-  $("eSprite").innerHTML = monsterArt(B.e.icon);
+  $("eSprite").innerHTML = monsterArt(B.e.icon, B.e.hue);
   setText($("eName"), B.e.name);
   eUnit.classList.toggle("boss", B.e.boss);
 }
@@ -1748,14 +2388,14 @@ const SFX = (() => {
 
 // ===== 코인 날아가기 + 골드 숫자 촤라락 =====
 let dispGold = 0, flying = 0, coinSVG = "";
-function flyCoins(n) {
+function flyCoins(n) { coinSVG ||= ART.icon.gold(); flyIcons(n, coinSVG, $("eSprite"), $("hudGold"), true); }
+function flyIcons(n, svg, fromEl, toEl, coin) {
   if (quiet || SETTINGS.low || document.hidden || flying > 10) return;
-  coinSVG ||= ART.icon.gold();
-  const from = $("eSprite").getBoundingClientRect(), to = $("hudGold").getBoundingClientRect();
+  const from = fromEl.getBoundingClientRect(), to = toEl.getBoundingClientRect();
   if (!from.width || !to.width) return;
   for (let i = 0; i < n; i++) {
     const c = document.createElement("div");
-    c.className = "coinFly"; c.innerHTML = coinSVG;
+    c.className = "coinFly"; c.innerHTML = svg;
     const x0 = from.left + from.width / 2 - 11 + (Math.random() * 40 - 20), y0 = from.top + from.height / 2 - 11;
     const dx = to.left - x0 - 14, dy = to.top - y0;
     c.style.left = x0 + "px"; c.style.top = y0 + "px";
@@ -1770,7 +2410,7 @@ function flyCoins(n) {
     a.onfinish = () => {
       c.remove(); flying--;
       SFX.play("coin");
-      $("goldPill").animate([{ transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }], { duration: 160 });
+      (coin ? $("goldPill") : toEl).animate([{ transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }], { duration: 160 });
     };
   }
 }
@@ -1821,10 +2461,20 @@ function fx(type, d = {}) {
       showEnemy();
       $("eSprite").getAnimations().forEach(a => a.cancel());   // 처치 연출(fill: forwards) 해제
       if (!low) eUnit.animate([{ transform: "translateX(170px)", opacity: 0 }, { transform: "translateX(0)", opacity: 1 }], { duration: 380, easing: "ease-out" });
-      if (B.e.boss) { banner("BOSS 등장!", "#ff8fa0"); SFX.play("boss"); }
+      if (B.e.final) { bigPop("최종 보스", "탑의 주인이 모습을 드러냈다!", "#ff3b5c"); SFX.play("boss"); }
+      else if (B.e.boss) { banner(B.e.special ? "★ 특별 보스 등장!" : "BOSS 등장!", "#ff8fa0"); SFX.play("boss"); }
       break;
     case "golden":
       banner("황금 슬라임 출현! 연타!", "#ffd23f"); SFX.play("golden");
+      break;
+    case "bossLoot":
+      toast(`보스 보상 5배! 마석 ${fmt(d.mana)} · 물약 · 펫 알`);
+      break;
+    case "mineOpen":
+      bigPop("보석 광산 개방!", "홈 화면에서 마석을 수확하세요", "#7fdbff");
+      break;
+    case "ending":
+      setTimeout(showEnding, 1200);
       break;
     case "goldenKill":
       banner(`황금 슬라임 포획! +${fmt(d.gold)}G`, "#ffd23f"); SFX.play("great");
@@ -1850,6 +2500,11 @@ function fx(type, d = {}) {
       }
       SFX.play("hurt");
       break;
+    case "revive":
+      banner("불사조의 가호! 부활!", "#ff9f43");
+      floatText(pUnit, "부활!", "heal");
+      SFX.play("hatch");
+      break;
     case "miss":
       floatText(pUnit, "회피!", "miss");
       if (!low) $("pSprite").animate([{ transform: "translateX(0)" }, { transform: "translateX(-16px)" }, { transform: "translateX(0)" }], { duration: 220 });
@@ -1861,7 +2516,7 @@ function fx(type, d = {}) {
       eUnit.classList.remove("golden");
       break;
     case "clear":
-      if (d.f % 10 === 0) { banner(`${d.f}층 보스 격파!`, "#ffd166"); toast(`마석과 물약 획득! 강화 메뉴에서 승급을 확인해 보세요`); SFX.play("rankUp"); }
+      if (d.boss) { banner(`${d.f}층 보스 격파!`, "#ffd166"); SFX.play("rankUp"); }
       else { banner(`${d.f}층 돌파!`); SFX.play("clear"); }
       break;
     case "lose":
@@ -1951,10 +2606,10 @@ function renderHUD() {
   if (z.name !== lastZone) {
     lastZone = z.name;
     $("stage").style.background = `linear-gradient(180deg, ${z.bg[0]}, ${z.bg[1]})`;
-    const sv = ART.scene(z.idx);
+    const sv = ART.scene(z.idx, z.hue);
     $("sceneTrack").children[0].innerHTML = sv; $("sceneTrack").children[1].innerHTML = sv;
   }
-  const boss = S.floor % 10 === 0;
+  const boss = isBossFloor(S.floor);
   const bossOn = !!(B.e && B.e.boss && B.wait <= 0);
   $("stage").classList.toggle("boss-on", bossOn);
   $("ribbon").classList.toggle("hidden", bossOn);
@@ -1963,7 +2618,7 @@ function renderHUD() {
   const pips = Array.from({ length: WAVES }, (_, i) => `<i class="pip ${i < B.wave ? "on" : ""}"></i>`).join("");
   if ($("pips").innerHTML !== pips) $("pips").innerHTML = pips;
   if (bossOn) {
-    setText($("bossName"), `${S.floor}층 ${B.e.name}`);
+    setText($("bossName"), `${S.floor}층 ${B.e.name}${B.e.weak ? ` (약화 -${Math.round(B.e.weak * 100)}%)` : ""}`);
     const pct = Math.max(0, B.e.hp / B.e.max * 100);
     $("bossHp").style.transform = `scaleX(${pct / 100})`;
     setText($("bossPct"), Math.ceil(pct) + "%");
@@ -1979,13 +2634,17 @@ function renderHUD() {
   eUnit.classList.toggle("gone", !B.e || B.e.hp <= 0 || B.wait > 0);
 
   $("stage").classList.toggle("walking", B.wait > 0 && B.walk && !quiet);
-  const np = S.bag.potion || 0, nr = S.bag.rage || 0;
-  setText($("qPotion").querySelector("b"), np); $("qPotion").disabled = !np;
-  const cd = $("qPotion").querySelector(".cd");
-  cd.classList.toggle("hidden", !(B.potCd > 0));
-  if (B.potCd > 0) { cd.style.setProperty("--p", (B.potCd / POTION_CD * 100) + "%"); setText(cd, Math.ceil(B.potCd)); }
-  setText($("qRage").querySelector("b"), nr); $("qRage").disabled = !nr;
-  const bb = S.buff.rage > 0 ? `<div class="buffChip">${iconHTML("rage")}${Math.ceil(S.buff.rage)}초</div>` : "";
+  for (const [el, id] of QUICK) {
+    const n = S.bag[id] || 0, q = $(el);
+    setText(q.querySelector("b"), n); q.disabled = !n || (id === "sand" && !bossOn);
+    const cd = q.querySelector(".cd");
+    if (cd) {
+      cd.classList.toggle("hidden", !(B.potCd > 0));
+      if (B.potCd > 0) { cd.style.setProperty("--p", (B.potCd / POTION_CD * 100) + "%"); setText(cd, Math.ceil(B.potCd)); }
+    }
+  }
+  const bb = Object.entries(BUFF_KEY).filter(([id, k]) => S.buff[k] > 0)
+    .map(([id, k]) => `<div class="buffChip">${iconHTML(id)}${S.buff[k] >= 60 ? Math.floor(S.buff[k] / 60) + "분" : Math.ceil(S.buff[k]) + "초"}</div>`).join("");
   if ($("buffBar").innerHTML !== bb) $("buffBar").innerHTML = bb;
 
   const btn = $("autoBtn");
@@ -2024,6 +2683,8 @@ function updateCards() {
       c.icG = e.g;
       c.ic.style.setProperty("--c", col); c.ic.style.setProperty("--c2", col + "55");
       c.ic.classList.toggle("shiny", e.g >= 4);
+      c.ic.classList.toggle("sss", e.g === LAST_G);
+      c.nm.classList.toggle("sss", e.g === LAST_G);
       c.art.innerHTML = ART.icon[slot](col);
       setText(c.gr, GRADES[e.g]);
     }
@@ -2033,7 +2694,10 @@ function updateCards() {
     const lvOn = Math.min(e.lv, MAX_LV);
     c.bars.forEach((b, i) => b.classList.toggle("on", i < lvOn));
     let html, label, dis, promo = false;
-    if (canPromote(e)) {
+    if (isMaxed(slot)) {
+      html = `${D.show(D.val(e.g, e.lv))} · <span class="up">최고 등급 달성!</span>`;
+      label = "최대"; dis = true;
+    } else if (canPromote(e)) {
       const pc = promoCost(slot); promo = true;
       html = `${D.show(D.val(e.g, e.lv))} · 다음 <span class="up">[${GRADES[e.g + 1]}] ${D.names[e.g + 1]}</span>`;
       label = `승급<small>${iconHTML("mana")}${fmt(pc.mana)} ${iconHTML("gold")}${fmt(pc.gold)}</small>`;
@@ -2098,7 +2762,7 @@ function rankRow(r, i, me) {
   const cells = [
     [i < 3 ? `no r${i + 1}` : "no", String(i + 1)],
     ["face", null],
-    ["nm", r.name],                       // textContent로 넣어서 이름에 HTML이 있어도 안전
+    ["nm", (r.floor >= FINAL_FLOOR ? "👑 " : "") + r.name],   // textContent로 넣어서 이름에 HTML이 있어도 안전
     ["fl", `${r.floor}층`],
     ["pw", `전투력 ${fmt(r.power || 0)}`],
   ];
@@ -2147,7 +2811,7 @@ document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", 
 $("homeRankMore").onclick = () => go("rank");
 $("rankRefresh").onclick = renderRanks;
 $("menuBoard").onclick = () => window.open(location.pathname + "?board", "_blank");
-$("qPotion").onclick = () => useItem("potion");
+
 eUnit.addEventListener("pointerdown", tapEnemy);
 function refreshToggles() {
   $("sndBtn").innerHTML = ART.nav[SETTINGS.sound ? "soundOn" : "soundOff"];
@@ -2160,8 +2824,11 @@ function toggleSound() { SETTINGS.sound = !SETTINGS.sound; saveSettings(); SFX.u
 $("sndBtn").onclick = toggleSound;
 $("menuSound").onclick = toggleSound;
 $("menuLowBtn").onclick = () => { SETTINGS.low = !SETTINGS.low; saveSettings(); refreshToggles(); startLoop(); toast(SETTINGS.low ? "절전 모드를 켰어요 (연출 최소화)" : "절전 모드를 껐어요"); };
-$("qRage").onclick = () => useItem("rage");
+const QUICK = [["qPotion", "potion"], ["qBig", "bigPotion"], ["qRage", "rage"], ["qSand", "sand"]];
+for (const [el, id] of QUICK) $(el).onclick = () => useItem(id);
 $("hatchBtn").onclick = hatch;
+$("hatch10Btn").onclick = hatch10;
+$("h10Close").onclick = () => { $("hatch10Modal").classList.add("hidden"); hatching = null; drawPet(); refreshPanel(true); };
 $("hatchClose").onclick = () => $("hatchModal").classList.add("hidden");
 $("hatchEquip").onclick = () => { if (hatched) equipPet(hatched.id); $("hatchModal").classList.add("hidden"); };
 
@@ -2169,20 +2836,50 @@ $("hatchEquip").onclick = () => { if (hatched) equipPet(hatched.id); $("hatchMod
 const iconHTML = (id, cls = "ico") => `<span class="${cls}">${ART.icon[id]()}</span>`;
 const priceHTML = p => p.mana ? `${iconHTML("mana")}${fmt(p.mana)}` : `${iconHTML("gold")}${fmt(p.gold)}`;
 
+const MINE_ART = `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg" stroke="#1b1230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M6 86 L22 30 Q60 0 98 30 L114 86Z" fill="#5a4a3a"/><path d="M34 86 L34 52 Q60 30 86 52 L86 86Z" fill="#14101e"/>
+  <path d="M30 50 L90 50 M34 52 L34 86 M86 52 L86 86" stroke="#8a5a32" stroke-width="6"/>
+  <path d="M20 40 L26 34 L30 42Z M94 36 L100 42 L92 46Z M50 16 L56 10 L60 18Z" fill="#7fdbff" stroke-width="2"/>
+  <path d="M46 70 L74 70 L70 82 L50 82Z" fill="#8a96b0"/><circle cx="52" cy="84" r="4" fill="#3a3f52"/><circle cx="68" cy="84" r="4" fill="#3a3f52"/>
+  <path d="M52 70 L56 62 L60 70Z M60 70 L64 60 L68 70Z" fill="#7fdbff" stroke-width="2"/></svg>`;
+function renderMine() {
+  const m = S.mine, card = $("mineCard");
+  if (!m.lv) { card.dataset.k !== "lock" && (card.dataset.k = "lock", card.innerHTML = `<div class="fh"><h3>보석 광산</h3></div><div class="empty">🔒 ${MINE_UNLOCK}층을 깨면 열려요. 시간이 지나면 마석이 저절로 쌓여요!</div>`); return; }
+  if (card.dataset.k !== "open") {
+    card.dataset.k = "open";
+    card.innerHTML = `<div class="fh"><h3>보석 광산 <span id="mineLv"></span></h3><span class="mini" id="mineRate"></span></div>
+      <div class="mine"><div class="mineArt" id="mineArt">${MINE_ART}</div><div class="mineInfo"><div id="mineStore"></div><div class="mineBar"><i id="mineFill"></i></div><div class="tip" style="text-align:left;margin-top:4px">꺼져 있어도 최대 ${MINE_HOURS}시간 분량까지 쌓여요</div></div></div>
+      <div class="setRow" style="margin-top:10px"><button class="b3d" id="mineGet" style="flex:1"></button><button class="b3d blue" id="mineUpBtn" style="flex:1"></button></div>`;
+    $("mineGet").onclick = mineCollect; $("mineUpBtn").onclick = mineUp;
+  }
+  const cap = mineCap(m.lv), n = Math.floor(m.stored);
+  setText($("mineLv"), `Lv.${m.lv}`);
+  setText($("mineRate"), `시간당 ${mineRate(m.lv).toFixed(1)}개`);
+  setText($("mineStore"), `보관 중 ${m.stored.toFixed(1)} / ${cap}개`);
+  $("mineFill").style.transform = `scaleX(${Math.min(1, m.stored / cap)})`;
+  const get = `수확<small>${iconHTML("mana")}${n}개</small>`;
+  if ($("mineGet").innerHTML !== get) $("mineGet").innerHTML = get;
+  $("mineGet").disabled = n < 1;
+  const up = m.lv >= MINE_MAX ? "최대 레벨" : `레벨업<small>${iconHTML("gold")}${fmt(mineCost(m.lv))}</small>`;
+  if ($("mineUpBtn").innerHTML !== up) $("mineUpBtn").innerHTML = up;
+  $("mineUpBtn").disabled = m.lv >= MINE_MAX || S.gold < mineCost(m.lv);
+}
 function renderHome() {
+  renderMine();
   const st = stats(), p = petBonus();
   setText($("homeName"), S.name || "각성자");
-  setText($("homeSub"), `최고 ${S.best}층 · 현재 ${S.floor}층 (${zoneOf(S.floor).name})`);
+  setText($("homeSub"), `${S.clearT ? "👑 탑의 정복자 · " : ""}최고 ${S.best}층 · 현재 ${S.floor}층 (${zoneOf(S.floor).name})`);
   setText($("homePower"), fmt(st.power));
   setText($("homeCls"), S.cls ? clsById(S.cls).name : "");
   const rows = [
     ["공격력", fmt(st.atk), S.buff.rage > 0 || p.atk > 0],
     ["체력", fmt(st.hp), p.hp > 0],
-    ["치명타 확률", Math.round(st.cr * 100) + "%", p.cr > 0],
+    ["치명타 확률", Math.round(st.cr * 100) + "%" + (st.crOver ? ` (최대)` : ""), p.cr > 0],
     ["치명 피해", Math.round(st.cd * 100) + "%", false],
     ["공격 속도", "×" + st.spd.toFixed(2), p.spd > 0],
     ["골드 획득", "×" + st.gold.toFixed(2), p.gold > 0],
   ];
+  if (st.crOver) rows.push(["넘친 치명타 → 치명 피해", "+" + Math.round(st.crOver * 200) + "%", true]);
   if (st.def) rows.push(["받는 피해", "-" + Math.round(st.def * 100) + "%", true]);
   if (st.dodge) rows.push(["회피", Math.round(st.dodge * 100) + "%", true]);
   const html = rows.map(([k, v, b]) => `<div class="stat"><span>${k}</span><b class="${b ? "bonus" : ""}">${v}</b></div>`).join("");
@@ -2190,7 +2887,7 @@ function renderHome() {
   const chips = [];
   if (S.cls) { const t = clsById(S.cls).trait; chips.push(`<div class="chip"><span class="ico">${faceArt(S.cls)}</span>★ ${t.name}: ${t.desc}</div>`); }
   if (B.combo >= COMBO_STEP) chips.push(`<div class="chip">🔥 ${B.combo} 콤보: 골드 +${Math.round(comboBonus() * 100)}%</div>`);
-  if (S.buff.rage > 0) chips.push(`<div class="chip">${iconHTML("rage")}분노: 공격력 2배 · ${Math.ceil(S.buff.rage)}초</div>`);
+  for (const [id, k] of Object.entries(BUFF_KEY)) if (S.buff[k] > 0) chips.push(`<div class="chip">${iconHTML(id)}${ITEMS[id].name} · ${Math.ceil(S.buff[k])}초</div>`);
   if (S.luck) chips.push(`<div class="chip">${iconHTML("luck")}행운의 부적: 다음 강화 +20%</div>`);
   const pt = S.pet && petById(S.pet);
   if (pt) chips.push(`<div class="chip"><span class="ico">${ART.pet(pt.id)}</span>${pt.name} Lv.${S.pets[pt.id]}: ${petFxText(pt, S.pets[pt.id])}</div>`);
@@ -2202,7 +2899,7 @@ let shopRows = null;
 function renderShop() {
   if (!shopRows) {
     shopRows = {};
-    for (const id of ITEM_IDS) {
+    for (const id of SHOP_IDS) {
       const el = document.createElement("div");
       el.className = "frame shopItem";
       el.innerHTML = `<div class="itemIc">${ART.icon[id]()}</div><div class="info"><div class="nm">${ITEMS[id].name}</div><div class="ds">${ITEMS[id].desc}</div><div class="own"></div></div><button class="b3d"></button>`;
@@ -2211,9 +2908,9 @@ function renderShop() {
       shopRows[id] = { own: el.querySelector(".own"), btn: el.querySelector("button") };
     }
   }
-  for (const id of ITEM_IDS) {
+  for (const id of SHOP_IDS) {
     const r = shopRows[id], p = shopPrice(id);
-    setText(r.own, `보유 ${S.bag[id] || 0}개`);
+    setText(r.own, `보유 ${S.bag[id === "egg10" ? "egg" : id] || 0}개`);
     const html = `<span class="price">${priceHTML(p)}</span>`;
     if (r.btn.innerHTML !== html) r.btn.innerHTML = html;
     r.btn.disabled = (p.gold || 0) > S.gold || (p.mana || 0) > S.mana;
@@ -2221,7 +2918,28 @@ function renderShop() {
 }
 
 let bagSel = "potion", bagSlots = null;
+const AUTO_OPTS = [
+  ["hp", "체력 물약", [[0, "끄기"], [30, "30% 이하"], [50, "50% 이하"]], "작은 물약부터, 없으면 대형 물약"],
+  ["luck", "네잎클로버 (행운의 부적)", [[0, "끄기"], [1, "+7강부터"], [2, "항상"]], "강화 버튼을 누를 때 자동 적용"],
+  ["rage", "보스전: 분노의 물약", [[false, "끄기"], [true, "켜기"]], ""],
+  ["haste", "보스전: 신속의 물약", [[false, "끄기"], [true, "켜기"]], ""],
+  ["guard", "보스전: 수호의 물약", [[false, "끄기"], [true, "켜기"]], ""],
+  ["sand", "보스전: 시간의 모래", [[false, "끄기"], [true, "켜기"]], "제한 시간 5초 남았을 때"],
+];
+function renderAuto() {
+  const box = $("autoBox");
+  if (box.dataset.k === JSON.stringify(S.autoUse)) return;
+  box.dataset.k = JSON.stringify(S.autoUse);
+  box.innerHTML = AUTO_OPTS.map(([k, label, opts, note]) => `<div class="autoRow"><div><b>${label}</b>${note ? `<small>${note}</small>` : ""}</div>
+    <div class="seg">${opts.map(([v, t]) => `<button data-k="${k}" data-v='${JSON.stringify(v)}' class="${S.autoUse[k] === v ? "on" : ""}">${t}</button>`).join("")}</div></div>`).join("");
+  box.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
+    S.autoUse[b.dataset.k] = JSON.parse(b.dataset.v);
+    if (S.autoUse[b.dataset.k]) delete warned[{ hp: "potion" }[b.dataset.k] || b.dataset.k];
+    SFX.play("click"); save(); renderAuto();
+  });
+}
 function renderBag() {
+  renderAuto();
   if (!bagSlots) {
     bagSlots = {};
     for (const id of ITEM_IDS) {
@@ -2251,7 +2969,9 @@ function renderBag() {
 let petCells = null;
 function renderPet() {
   setText($("eggCnt"), S.bag.egg || 0);
+  setText($("eggPity"), `전설 확정까지 ${LEGEND_PITY - (S.eggPity || 0)}개`);
   $("hatchBtn").disabled = !(S.bag.egg > 0);
+  $("hatch10Btn").disabled = !(S.bag.egg >= 10);
   if (!petCells) {
     petCells = {};
     for (const p of PETS) {
@@ -2356,6 +3076,35 @@ function revealPet() {
 }
 $("hatchArt").addEventListener("click", () => { if (hatching && hatching.stage < 3) crackEgg(); });
 
+// 10개 한 번에 부화: 알 10개가 같이 흔들리다 순서대로 깨짐
+function startHatch10(res) {
+  hatching = { multi: true };
+  const grid = $("h10Grid"), best = res.reduce((a, b) => b.p.rar > a.p.rar ? b : a);
+  grid.innerHTML = res.map(() => `<div class="h10Cell"><div class="h10Art wobble">${eggSVG(1)}</div><div class="h10Name"></div></div>`).join("");
+  setText($("h10Title"), "두근두근… 10개 부화!");
+  $("h10Close").classList.add("hidden");
+  $("hatch10Modal").classList.remove("hidden");
+  SFX.play("crack");
+  const cells = [...grid.children];
+  res.forEach((r, i) => setTimeout(() => {
+    const c = cells[i], rc = RARITY[r.p.rar].color;
+    c.style.setProperty("--rc", rc);
+    c.classList.add("open", "r" + r.p.rar);
+    c.querySelector(".h10Art").classList.remove("wobble");
+    c.querySelector(".h10Art").innerHTML = ART.pet(r.p.id);
+    c.querySelector(".h10Art").animate([{ transform: "scale(.2)" }, { transform: "scale(1.15)" }, { transform: "scale(1)" }], { duration: 350 });
+    c.querySelector(".h10Name").innerHTML = `<span style="color:${rc}">${RARITY[r.p.rar].name}</span> ${r.p.name}<br><small>${r.result === "new" ? "NEW!" : r.result === "up" ? "Lv." + r.lv : "마석 +3"}</small>`;
+    SFX.play(r.p.rar >= 3 ? "great" : "crack");
+    if (r.p.rar >= 3) { $("flash").style.background = "#ffd166"; $("flash").animate([{ opacity: .6 }, { opacity: 0 }], { duration: 500 }); }
+    if (i === res.length - 1) {
+      setTimeout(() => {
+        $("h10Title").innerHTML = `최고 등급: <span style="color:${RARITY[best.p.rar].color}">${RARITY[best.p.rar].name} ${best.p.name}</span>`;
+        $("h10Close").classList.remove("hidden");
+      }, 400);
+    }
+  }, 1200 + i * 220));
+}
+
 function refreshPanel(force) {
   if (curPanel === "home") renderHome();
   else if (curPanel === "enhance") { updateCards(); $("luckOn").classList.toggle("hidden", !S.luck); }
@@ -2363,7 +3112,7 @@ function refreshPanel(force) {
   else if (curPanel === "bag") renderBag();
   else if (curPanel === "pet" && !hatching) renderPet();
   // 알림 점: 강화 가능 / 알 보유
-  const nEnh = Object.keys(EQ).filter(k => { const e = S.eq[k]; if (canPromote(e)) { const c = promoCost(k); return S.gold >= c.gold && S.mana >= c.mana; } return S.gold >= enhCost(k); }).length;
+  const nEnh = Object.keys(EQ).filter(k => { const e = S.eq[k]; if (isMaxed(k)) return false; if (canPromote(e)) { const c = promoCost(k); return S.gold >= c.gold && S.mana >= c.mana; } return S.gold >= enhCost(k); }).length;
   $("dotEnh").classList.toggle("hidden", !nEnh || curPanel === "enhance"); setText($("dotEnh"), nEnh);
   $("dotPet").classList.toggle("hidden", !(S.bag.egg > 0) || curPanel === "pet"); setText($("dotPet"), S.bag.egg || 0);
 }
@@ -2381,10 +3130,30 @@ async function renderHomeRanks() {
   } catch (e) { box.innerHTML = `<div class="empty">랭킹을 불러오지 못했어요</div>`; }
 }
 
+let autoLock = 0;
 $("autoBtn").onclick = () => {
+  if (Date.now() < autoLock) return;   // 연타 방지
+  autoLock = Date.now() + 600;
   if (S.auto) { S.auto = false; toast("이 층에서 계속 사냥합니다"); }
-  else { S.auto = true; S.floor++; resetBattle(WALK_FLOOR); }
+  else {
+    S.auto = true;
+    // 아직 깨지 못한 다음 층까지만 도전 가능 (연타로 층을 건너뛸 수 없음)
+    S.floor = Math.min(S.floor + 1, S.best + 1);
+    resetBattle(WALK_FLOOR);
+  }
 };
+
+// ===== 1000층 엔딩 =====
+function showEnding() {
+  const hrs = (S.clearT - (S.startT || S.clearT)) / 3600000;
+  $("endArt").innerHTML = heroArt(S.cls, S.eq.weapon.g, S.eq.armor.g, S.eq.acc.g);
+  $("endStats").innerHTML = `<b>${S.name}</b> · ${S.cls ? clsById(S.cls).name : ""}<br>탑에 오른 시간 <b>${hrs >= 1 ? hrs.toFixed(1) + "시간" : Math.round(hrs * 60) + "분"}</b> · 전투력 <b>${fmt(stats().power)}</b>`;
+  $("endModal").classList.remove("hidden");
+  $("flash").style.background = "#ffd166";
+  $("flash").animate([{ opacity: .8 }, { opacity: 0 }], { duration: 1200 });
+  SFX.play("great"); setTimeout(() => SFX.play("rankUp"), 600);
+}
+$("endClose").onclick = () => $("endModal").classList.add("hidden");
 
 // ===== 직업 선택 =====
 let clsPick = null;
@@ -2502,7 +3271,7 @@ async function cloudLoad() {
 // 불러온 기록을 게임에 적용
 function applyState(d) {
   const f = fresh();
-  S = { ...f, ...d, eq: { ...f.eq, ...d.eq }, bag: { ...f.bag, ...(d.bag || {}) }, buff: { ...f.buff, ...(d.buff || {}) }, pets: { ...(d.pets || {}) }, pity: { ...f.pity, ...(d.pity || {}) } };
+  S = { ...f, ...d, eq: { ...f.eq, ...d.eq }, bag: { ...f.bag, ...(d.bag || {}) }, buff: { ...f.buff, ...(d.buff || {}) }, pets: { ...(d.pets || {}) }, pity: { ...f.pity, ...(d.pity || {}) }, mine: { ...f.mine, ...(d.mine || {}) }, autoUse: { ...f.autoUse, ...(d.autoUse || {}) } };
   S.pid = AUTH.uid;
   heroKey = ""; petKey = ""; lastZone = "";
   resetBattle();
@@ -2635,7 +3404,8 @@ function load() {
     const d = JSON.parse(localStorage.getItem(SAVE_KEY));
     if (!d) return null;
     const f = fresh();
-    S = { ...f, ...d, eq: { ...f.eq, ...d.eq }, bag: { ...f.bag, ...(d.bag || {}) }, buff: { ...f.buff, ...(d.buff || {}) }, pets: { ...(d.pets || {}) }, pity: { ...f.pity, ...(d.pity || {}) } };
+    S = { ...f, ...d, eq: { ...f.eq, ...d.eq }, bag: { ...f.bag, ...(d.bag || {}) }, buff: { ...f.buff, ...(d.buff || {}) }, pets: { ...(d.pets || {}) }, pity: { ...f.pity, ...(d.pity || {}) }, mine: { ...f.mine, ...(d.mine || {}) }, autoUse: { ...f.autoUse, ...(d.autoUse || {}) } };
+    if (S.best >= MINE_UNLOCK && !S.mine.lv) S.mine.lv = 1;
     return Math.max(0, (Date.now() - S.last) / 1000);
   } catch (e) { return null; }
 }
@@ -2701,8 +3471,7 @@ if (new URLSearchParams(location.search).has("board")) {
   document.querySelectorAll("[data-ico]").forEach(el => el.innerHTML = ART.icon[el.dataset.ico]());
   document.querySelectorAll("[data-nav]").forEach(el => el.innerHTML = ART.nav[el.dataset.nav]);
   document.querySelectorAll("[data-art]").forEach(el => el.innerHTML = ART.icon[el.dataset.art]());
-  $("qPotion").innerHTML = ART.icon.potion() + `<b>0</b><span class="cd hidden"></span>`;
-  $("qRage").innerHTML = ART.icon.rage() + "<b>0</b>";
+  for (const [el, id] of QUICK) $(el).innerHTML = ART.icon[id]() + "<b>0</b>" + (id.includes("otion") ? `<span class="cd hidden"></span>` : "");
   $("lineup").innerHTML = CLASSES.map(c => `<div>${heroArt(c.id, 3, 3, 0)}</div>`).join("");
   $("ribbonSvg").innerHTML = RIBBON;
   document.querySelectorAll(".mRibbon .rb").forEach(el => el.innerHTML = RIBBON);
