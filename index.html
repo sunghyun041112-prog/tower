@@ -1870,7 +1870,9 @@ const newPid = () => "p" + Date.now().toString(36) + Math.random().toString(36).
 function setText(el, v) { v = String(v); if (el.textContent !== v) el.textContent = v; }
 
 // ===== 상태 =====
-const SAVE_KEY = "tower-rpg-save-v1";
+// 🔄 시즌: 이 이름을 바꾸면 모든 기기의 예전 기록이 무시되고 처음부터 시작해요 (학술제 시작 전 초기화)
+const SEASON = "s2";
+const SAVE_KEY = "tower-rpg-save-" + SEASON;
 let S = fresh();
 function fresh(pid, name) {
   return {
@@ -2060,6 +2062,7 @@ function enhance(slot) {
   if (S.gold < c) return;
   S.gold -= c;
   autoLuck(slot);
+  const usedLuck = S.luck;
   const ok = Math.random() < enhRate(e, slot);
   S.luck = false;   // 부적은 성공/실패와 상관없이 1회 사용
   const hp0 = stats().hp;
@@ -2076,7 +2079,7 @@ function enhance(slot) {
     else res = "fail";
   }
   B.php = Math.max(1, B.php + stats().hp - hp0);
-  fx("enh", { slot, res });
+  fx("enh", { slot, res, luck: usedLuck });
 }
 function promote(slot) {
   const e = S.eq[slot];
@@ -2223,10 +2226,14 @@ function autoUseTick() {
   }
 }
 // 네잎클로버(행운의 부적) 자동: 강화 직전에 적용
-function autoLuck(slot) {
+// 이 강화에 네잎클로버가 자동으로 쓰일 예정인지 (카드 표시용)
+function willAutoLuck(slot) {
   const mode = S.autoUse.luck, e = S.eq[slot];
-  if (!mode || S.luck || canPromote(e) || isMaxed(slot) || rateOf(e.lv) >= 1) return;
-  if (mode === 1 && e.lv < DROP_FROM) return;
+  if (!mode || S.luck || canPromote(e) || isMaxed(slot) || rateOf(e.lv) >= 1) return false;
+  return !(mode === 1 && e.lv < DROP_FROM);
+}
+function autoLuck(slot) {
+  if (!willAutoLuck(slot)) return;
   if (S.bag.luck > 0) { S.bag.luck--; S.luck = true; } else outOf("luck");
 }
 
@@ -2561,7 +2568,7 @@ function fx(type, d = {}) {
         SFX.play("great");
       } else if (d.res === "ok") {
         if (!low) card.animate([{ boxShadow: "0 0 0 0 #3ddc97" }, { boxShadow: "0 0 0 6px #3ddc9700" }], { duration: 500 });
-        floatText(card, `강화 성공! +${lv}`, "crit");
+        floatText(card, `강화 성공! +${lv}${d.luck ? " (네잎)" : ""}`, "crit");
         SFX.play("enhOk");
       } else if (d.res === "drop") {
         card.animate([{ transform: "translateX(0)" }, { transform: "translateX(-10px)" }, { transform: "translateX(10px)" }, { transform: "translateX(-6px)" }, { transform: "translateX(0)" }], { duration: 350 });
@@ -2729,7 +2736,9 @@ function updateCards() {
       const c0 = enhCost(slot);
       const pb = pityBonus(slot), risk = e.lv >= DROP_FROM;
       html = `${D.show(D.val(e.g, e.lv))} → <span class="up">${D.show(D.val(e.g, e.lv + 1)).replace(/^[^\d]+/, "")}</span>` +
-        `<br>성공 ${Math.round(enhRate(e, slot) * 100)}%${pb ? ` <span class="up">(보정 +${Math.round(pb * 100)}%)</span>` : ""}${S.luck && rateOf(e.lv) < 1 ? " ▲" : ""}` +
+        `<br>성공 ${Math.round(enhRate(e, slot) * 100)}%` +
+        (willAutoLuck(slot) && S.bag.luck > 0 ? ` → <span class="up">${Math.round(Math.min(1, enhRate(e, slot) + .2) * 100)}% (네잎 자동)</span>` : "") +
+        `${pb ? ` <span class="up">(보정 +${Math.round(pb * 100)}%)</span>` : ""}${S.luck && rateOf(e.lv) < 1 ? " ▲" : ""}` +
         (risk ? ` · <span class="risk">실패 시 ${Math.round(DROP_CHANCE * 100)}% 하락</span>` : "");
       label = `강화<small>${iconHTML("gold")}${fmt(c0)}</small>`;
       dis = S.gold < c0;
@@ -2742,7 +2751,7 @@ function updateCards() {
 }
 
 // ===== 랭킹 =====
-const LOCAL_RANK_KEY = "tower-rpg-local-ranks";
+const LOCAL_RANK_KEY = "tower-rpg-local-ranks-" + SEASON;
 const online = () => !!FIREBASE_DB_URL;
 const dbBase = () => FIREBASE_DB_URL.replace(/\/+$/, "");
 async function fetchJSON(url, opt = {}) {
@@ -2767,12 +2776,12 @@ async function submitScore() {
   try {
     await fetchJSON(`${dbBase()}/scores/${S.pid}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(rec) });
   } catch (e) { /* 네트워크 오류는 다음 기록 갱신 때 다시 시도 */ }
-  if (Date.now() - lastRankCheck > 20000) { lastRankCheck = Date.now(); loadRanks().then(noteRank).catch(() => {}); }
+  if (Date.now() - lastRankCheck > 60000) { lastRankCheck = Date.now(); loadRanks().then(noteRank).catch(() => {}); }
 }
 let lastRankCheck = 0;
-async function loadRanks() {
+async function loadRanks(limit = 100) {
   let raw;
-  if (online()) raw = await fetchJSON(`${dbBase()}/scores.json?orderBy=%22floor%22&limitToLast=100`);
+  if (online()) raw = await fetchJSON(`${dbBase()}/scores.json?orderBy=%22floor%22&limitToLast=${limit}`);
   else raw = JSON.parse(localStorage.getItem(LOCAL_RANK_KEY) || "{}");
   return Object.entries(raw || {})
     .map(([id, v]) => ({ id, ...v }))
@@ -2824,8 +2833,9 @@ function go(name) {
   for (const p of PANELS) $("p-" + p).classList.toggle("hidden", p !== name);
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.go === (NAV_OF[name] || name)));
   clearInterval(rankTimer);
-  if (name === "rank") { renderRanks(); rankTimer = setInterval(renderRanks, 15000); }
-  if (name === "home") { renderHomeRanks(); rankTimer = setInterval(renderHomeRanks, 20000); }
+  // 통신량을 줄이려고 랭킹은 덜 자주, 화면이 안 보일 때는 안 불러옴
+  if (name === "rank") { renderRanks(); rankTimer = setInterval(() => !document.hidden && renderRanks(), 30000); }
+  if (name === "home") { renderHomeRanks(); rankTimer = setInterval(() => !document.hidden && renderHomeRanks(), 60000); }
   if (name === "menu") { $("nickEdit").value = S.name; setText($("menuCls"), S.cls ? clsById(S.cls).name : ""); refreshAccount(); refreshToggles(); }
   refreshPanel(true);
   window.scrollTo({ top: 0 });
@@ -3130,7 +3140,14 @@ function startHatch10(res) {
 
 function refreshPanel(force) {
   if (curPanel === "home") renderHome();
-  else if (curPanel === "enhance") { updateCards(); $("luckOn").classList.toggle("hidden", !S.luck); }
+  else if (curPanel === "enhance") {
+    updateCards();
+    const mode = S.autoUse.luck, lo = $("luckOn");
+    lo.classList.toggle("hidden", !S.luck && !mode);
+    const txt = S.luck ? "행운의 부적 적용 중 · 다음 강화 +20%"
+      : `네잎클로버 자동: ${mode === 2 ? "항상" : "+7강부터"} · ${S.bag.luck > 0 ? `남은 ${S.bag.luck}개` : "네잎클로버가 없어요 (상점)"}`;
+    if (lo.dataset.t !== txt) { lo.dataset.t = txt; lo.innerHTML = iconHTML("luck") + txt; }
+  }
   else if (curPanel === "shop") renderShop();
   else if (curPanel === "bag") renderBag();
   else if (curPanel === "pet" && !hatching) renderPet();
@@ -3143,7 +3160,7 @@ function refreshPanel(force) {
 async function renderHomeRanks() {
   const box = $("homeRank");
   try {
-    const ranks = await loadRanks();
+    const ranks = await loadRanks(30);
     noteRank(ranks);
     box.innerHTML = "";
     ranks.slice(0, 5).forEach((r, i) => box.appendChild(rankRow(r, i, r.id === S.pid)));
@@ -3241,7 +3258,7 @@ $("resetBtn").onclick = () => {
 
 // ===== 계정 (아이디 + 비밀번호 로그인, Firebase Authentication) =====
 //  진행 기록을 서버에 저장해서 카톡·크롬·다른 폰 어디서든 이어할 수 있게 합니다.
-const AUTH_KEY = "tower-auth";
+const AUTH_KEY = "tower-auth-" + SEASON;
 let AUTH = null;
 try { AUTH = JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); } catch (e) {}
 const authReady = () => !!FIREBASE_API_KEY && online();
@@ -3488,7 +3505,7 @@ async function renderBoard() {
 // ===== 시작 =====
 if (new URLSearchParams(location.search).has("board")) {
   document.body.classList.add("boardMode");
-  renderBoard(); setInterval(renderBoard, 10000);
+  renderBoard(); setInterval(renderBoard, 15000);
 } else {
   const away = load();
   resetBattle();
